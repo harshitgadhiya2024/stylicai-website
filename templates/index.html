@@ -1,0 +1,2512 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STYLIC - Transform your day with AI</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #AA9431;
+            --dark-navy: #152C52;
+            --light-gray: #f8f9fa;
+            --text-dark: #2c3e50;
+            --text-light: #6c757d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .scale-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Header Styles */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 165, 116, 0.1);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary-gold) !important;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--primary-gold) !important;
+        }
+
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
+            width: 100%;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--text-dark) !important;
+            font-weight: 500;
+            margin: 0 1rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--primary-gold) !important;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: var(--primary-gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--primary-gold);
+            border: none;
+            padding: 0.7rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            background: #c19660;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(212, 165, 116, 0.3);
+        }
+
+        .btn-outline-primary {
+            border: 2px solid var(--primary-gold);
+            color: var(--primary-gold);
+            padding: 0.7rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--primary-gold);
+            border-color: var(--primary-gold);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 8rem 0 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1" fill="%23D4A574" opacity="0.1"/><circle cx="80" cy="80" r="1" fill="%23D4A574" opacity="0.1"/><circle cx="40" cy="60" r="1" fill="%23D4A574" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--text-dark), var(--primary-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        .hero-images {
+            position: relative;
+        }
+
+        .hero-image-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-image-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, var(--primary-gold), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .hero-image-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #e9ecef, #f8f9fa);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-placeholder::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+            }
+        }
+
+        /* Steps Section */
+        .steps-section {
+            padding: 6rem 0;
+            background: white;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--text-dark);
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-gold), #e6c799);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .step-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-gold), #e6c799);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            color: white;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .step-card:hover .step-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, white 100%);
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 1rem 0;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            color: var(--text-dark);
+            border-bottom: 1px solid rgba(212, 165, 116, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature-list li:hover {
+            color: var(--primary-gold);
+            transform: translateX(10px);
+        }
+
+        .feature-list li i {
+            color: var(--primary-gold);
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* Future Section */
+        .future-section {
+            padding: 6rem 0;
+            background: var(--dark-navy);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .future-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(212, 165, 116, 0.1) 0%, transparent 50%);
+        }
+
+        .product-showcase {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .product-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            height: 500px;
+            padding: 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .product-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .product-placeholder {
+            width: 100%;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.8rem;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 6rem 0;
+            background: white;
+        }
+
+        .accordion-button {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            font-weight: 600;
+            color: var(--text-dark);
+            padding: 1.5rem 2rem;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background: var(--light-gray);
+            color: var(--primary-gold);
+        }
+
+        .accordion-button::after {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23D4A574'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+        }
+
+        .accordion-item {
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            border-radius: 15px !important;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-navy);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer h5 {
+            color: var(--primary-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: var(--primary-gold);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero-section {
+                padding: 6rem 0 4rem;
+            }
+
+            .hero-images {
+                margin-top: 3rem;
+            }
+        }
+
+        /* Floating Animation */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Pulse Animation */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/"><img src="/static/assets/logo.png" style="width: 140px;"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about-us">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/pricing">Pricing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/contact-us">Contact Us</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="https://app.stylic.ai/" class="btn btn-primary me-2">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content slide-in-left">
+                        <h1>Transform your day with AI here now!</h1>
+                        <p>Explore the human factor! Stylic is state-of-the-art AI solutions and get the best
+                            representations of garments for your online store</p>
+                        <a class="btn btn-primary btn-lg pulse" href="/contact-us">Schedule A Demo</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-images slide-in-right">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="hero-image-card floating">
+                                    <div class="image-placeholder">
+                                        <img src="/static/assets/1.png" style="height: 95%; border-radius: 15px;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="hero-image-card floating" style="animation-delay: 0.5s;">
+                                    <div class="image-placeholder">
+                                        <img src="/static/assets/4.png" style="height: 95%; border-radius: 15px;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="hero-image-card floating" style="animation-delay: 1s;">
+                                    <div class="image-placeholder">
+                                        <img src="/static/assets/3.png" style="height: 95%; border-radius: 15px;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="hero-image-card floating" style="animation-delay: 1.5s;">
+                                    <div class="image-placeholder">
+                                        <img src="/static/assets/2.png" style="height: 95%; border-radius: 15px;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Steps Section -->
+    <section class="steps-section" id="showcase">
+        <div class="container">
+            <p class="lead text-center fade-in" style="color: var(--primary-gold); font-weight: bold;">HOW IT WORKS</p>
+            <h2 class="section-title fade-in">Instant Photoshoots in Three Easy Steps</h2>
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="step-card scale-in">
+                        <div class="step-icon">
+                            <i class="fas fa-upload"></i>
+                        </div>
+                        <h4>Upload Your Styles</h4>
+                        <p>Upload your direct text and pack product for professional flat-lay photos.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="step-card scale-in" style="animation-delay: 0.2s;">
+                        <div class="step-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h4>Let AI Work Its Magic</h4>
+                        <p>Receive our signature realistic styling effects automatically, like model ready.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="step-card scale-in" style="animation-delay: 0.4s;">
+                        <div class="step-icon">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <h4>Download and Publish</h4>
+                        <p>Get a ready collection of high-quality images that are ready for your campaigns.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Transformation Gallery Section -->
+    <section class="gallery-section py-5"
+        style="background: linear-gradient(135deg, var(--dark-navy) 0%, #2c3e50 100%); color: white; position: relative; overflow: hidden;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <p class="lead text-center fade-in" style="color: var(--primary-gold); font-weight: bold;">Fashion
+                    Gallery</p>
+                <h2 class="section-title fade-in" style="color: white;">See the AI Magic in Action</h2>
+            </div>
+            <div class="row" style="margin-bottom: 30px;">
+                <div class="col-12">
+                    <div id="fashionCarousel" class="carousel slide fade-in" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#fashionCarousel" data-bs-slide-to="0"
+                                class="active"></button>
+                            <button type="button" data-bs-target="#fashionCarousel" data-bs-slide-to="1"></button>
+                            <!-- <button type="button" data-bs-target="#fashionCarousel" data-bs-slide-to="2"></button> -->
+                        </div>
+
+                        <div class="carousel-inner">
+                            <!-- Slide 1 -->
+                            <div class="carousel-item active">
+                                <div class="row g-4">
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="gallery-card">
+                                            <img src="/static/assets/photoshoot1.png" alt="Elegant Dress"
+                                                class="img-fluid">
+                                            <div class="gallery-overlay">
+                                                <h5>Regal Heritage Jacket</h5>
+                                                <p>A fusion of timeless tradition and modern elegance</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="gallery-card">
+                                            <img src="/static/assets/photoshoot2.png" alt="Casual Tee"
+                                                class="img-fluid">
+                                            <div class="gallery-overlay">
+                                                <h5>Casual Cool Tee</h5>
+                                                <p>Effortless style with a touch of everyday comfort</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="gallery-card">
+                                            <img src="/static/assets/photoshoot3.png" alt="Formal Suit"
+                                                class="img-fluid">
+                                            <div class="gallery-overlay">
+                                                <h5>Modern Earth-Tone Shirt</h5>
+                                                <p>Relaxed sophistication with subtle cultural flair</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="gallery-card">
+                                            <img src="/static/assets/photoshoot4.png" alt="Sportswear"
+                                                class="img-fluid">
+                                            <div class="gallery-overlay">
+                                                <h5>Rust & Navy Checkered Flannel Shirt</h5>
+                                                <p>Stay sharp and cozy with this rugged classic in warm earthy tones</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slide 2 -->
+                            <div class="carousel-item">
+                                <div class="row g-4">
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="gallery-card">
+                                            <img src="/static/assets/photoshoot8.png" alt="Jacket" class="img-fluid">
+                                            <div class="gallery-overlay">
+                                                <h5>Orchid Breeze Co-Ord Set</h5>
+                                                <p>Vibrant comfort with elegant embroidered details</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="gallery-card">
+                                            <img src="/static/assets/photoshoot7.png" alt="Denim Jeans"
+                                                class="img-fluid">
+                                            <div class="gallery-overlay">
+                                                <h5>Abstract Elegance Midi Dress</h5>
+                                                <p>A flowing canvas of artistic expression in rich, moody hues</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="gallery-card">
+                                            <img src="/static/assets/photoshoot5.png" alt="Summer Top"
+                                                class="img-fluid">
+                                            <div class="gallery-overlay">
+                                                <h5>Classic Black Embroidered Kurti</h5>
+                                                <p>Graceful monochrome with timeless white threadwork</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="gallery-card">
+                                            <img src="/static/assets/photoshoot6.png" alt="Winter Coat"
+                                                class="img-fluid">
+                                            <div class="gallery-overlay">
+                                                <h5>Sunflower Bloom Dress</h5>
+                                                <p>Bright, cheerful, and made for sunny days</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slide 3 -->
+                            <!-- <div class="carousel-item">
+                                <div class="row g-4">
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="gallery-card">
+                                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmOGY5ZmEiLz4KPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZTllY2VmIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9InVybCgjYSkiLz4KPHN2ZyB4PSI1MCUiIHk9IjUwJSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgZmlsbD0iI0Q0QTU3NCIgZm9udC1zaXplPSI0OCIgZm9udC1mYW1pbHk9IkZvbnRBd2Vzb21lIj4KPHR3eHQgeD0iMTUwIiB5PSIxODAiPiYjeDEzYWE7PC90ZXh0Pgo8dGV4dCB4PSIxNTAiIHk9IjIyMCIgZm9udC1zaXplPSIxNiIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIj5Ib29kaWU8L3RleHQ+Cjwvc3ZnPg=="
+                                                alt="Hoodie" class="img-fluid">
+                                            <div class="gallery-overlay">
+                                                <h5>Trendy Hoodie</h5>
+                                                <p>Street fashion</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="gallery-card">
+                                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmOGY5ZmEiLz4KPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZTllY2VmIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9InVybCgjYSkiLz4KPHN2ZyB4PSI1MCUiIHk9IjUwJSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgZmlsbD0iI0Q0QTU3NCIgZm9udC1zaXplPSI0OCIgZm9udC1mYW1pbHk9IkZvbnRBd2Vzb21lIj4KPHR3eHQgeD0iMTUwIiB5PSIxODAiPiYjeDEzYzA7PC90ZXh0Pgo8dGV4dCB4PSIxNTAiIHk9IjIyMCIgZm9udC1zaXplPSIxNiIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIj5Ta2lydDwvdGV4dD4KPC9zdmc+"
+                                                alt="Skirt" class="img-fluid">
+                                            <div class="gallery-overlay">
+                                                <h5>Fashion Skirt</h5>
+                                                <p>Elegant wear</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="gallery-card">
+                                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmOGY5ZmEiLz4KPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZTllY2VmIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9InVybCgjYSkiLz4KPHN2ZyB4PSI1MCUiIHk9IjUwJSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgZmlsbD0iI0Q0QTU3NCIgZm9udC1zaXplPSI0OCIgZm9udC1mYW1pbHk9IkZvbnRBd2Vzb21lIj4KPHR3eHQgeD0iMTUwIiB5PSIxODAiPiYjeDEzYzM7PC90ZXh0Pgo8dGV4dCB4PSIxNTwciIgeT0iMjIwIiBmb250LXNpemU9IjE2IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiPlNob3J0czwvdGV4dD4KPC9zdmc+"
+                                                alt="Shorts" class="img-fluid">
+                                            <div class="gallery-overlay">
+                                                <h5>Summer Shorts</h5>
+                                                <p>Casual collection</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="gallery-card">
+                                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNmOGY5ZmEiLz4KPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjZTllY2VmIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9InVybCgjYSkiLz4KPHN2ZyB4PSI1MCUiIHk9IjUwJSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgZmlsbD0iI0Q0QTU3NCIgZm9udC1zaXplPSI0OCIgZm9udC1mYW1pbHk9IkZvbnRBd2Vzb21lIj4KPHR3eHQgeD0iMTUwIiB5PSIxODAiPiYjeDEzYzI7PC90ZXh0Pgo8dGV4dCB4PSIxNTAiIHk9IjIyMCIgZm9udC1zaXplPSIxNiIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIj5Td2VhdGVyPC90ZXh0Pgo8L3N2Zz4="
+                                                alt="Sweater" class="img-fluid">
+                                            <div class="gallery-overlay">
+                                                <h5>Cozy Sweater</h5>
+                                                <p>Winter collection</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> -->
+                        </div>
+
+                        <button class="carousel-control-prev" type="button" data-bs-target="#fashionCarousel"
+                            data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#fashionCarousel"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="slide-in-left">
+                        <p class="lead fade-in" style="color: var(--primary-gold); font-weight: bold;">
+                            About Us</p>
+                        <h2 class="mb-4" style="font-weight: bold;">Introducing a New and Revolutionary AI Solution to
+                            Fashion Images</h2>
+                        <p class="mb-4">At Stylic, we redefine fashion photography by unlocking stunning, time-consuming
+                            ending, time-consuming process of traditional product photography.</p>
+
+                        <ul class="feature-list">
+                            <li class="fade-in">
+                                <i class="fas fa-check-circle"></i>
+                                Save Time and Money: Create stunning visuals without the expense of an elaborate
+                                photoshoot
+                            </li>
+                            <!-- <li class="fade-in">
+                                <i class="fas fa-check-circle"></i>
+                                Streamlined Solution: Upload garments with the help of AI Stylic is determined to
+                                disrupt the industry
+                            </li> -->
+                            <li class="fade-in">
+                                <i class="fas fa-check-circle"></i>
+                                Comprehensive Results: From model shots to lifestyle scenes, our AI understands what
+                                sells and campaigns attractively
+                            </li>
+                        </ul>
+
+                        <!-- <button class="btn btn-primary mt-4">Read More</button> -->
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="slide-in-right">
+                        <div class="image-placeholder" style="height: 400px; border-radius: 20px;">
+                            <video width="640" height="360" controls autoplay muted>
+                                <source src="/static/assets/stylicai.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Section -->
+    <section class="future-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <!-- <div class="col-lg-6">
+                    <div class="slide-in-left">
+                        <h2 class="mb-4">Walk into the Future of Fashion Imagery with Stylic</h2>
+                        <p class="mb-4">Get beyond limiting fashion product imagery. Add a little inspiration, and
+                            experience unprecedented control over your creative assets.</p>
+                        <button class="btn btn-primary">Schedule a Demo</button>
+                    </div>
+                </div> -->
+                <div class="col-lg-12">
+                    <div class="product-showcase slide-in-right">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5>Walk into the Future of Fashion Imagery with Stylic</h5>
+                            <div class="d-flex gap-2">
+                                <span class="badge bg-secondary">Suited</span>
+                                <span class="badge bg-secondary">Dress</span>
+                                <span class="badge bg-secondary">Casual</span>
+                                <span class="badge bg-secondary">Blazer</span>
+                                <span class="badge bg-secondary">Tops</span>
+                            </div>
+                        </div>
+
+                        <div class="product-grid">
+                            <div class="hero-image-card floating" style="background: transparent;">
+                                <div class="image-placeholder" style="background: transparent;">
+                                    <img src="/static/assets/showcase_garment.jpg"
+                                        style="height: 95%; border-radius: 15px;">
+                                </div>
+                            </div>
+                            <div class="hero-image-card floating" style="background: transparent;">
+                                <div class="image-placeholder" style="background: transparent;">
+                                    <img src="/static/assets/showcase_model1.png"
+                                        style="height: 95%; border-radius: 15px;">
+                                </div>
+                            </div>
+                            <div class="hero-image-card floating" style="background: transparent;">
+                                <div class="image-placeholder" style="background: transparent;">
+                                    <img src="/static/assets/showcase_model2.png"
+                                        style="height: 95%; border-radius: 15px;">
+                                </div>
+                            </div>
+                            <div class="hero-image-card floating" style="background: transparent;">
+                                <div class="image-placeholder" style="background: transparent;">
+                                    <img src="/static/assets/showcase_model3.png"
+                                        style="height: 95%; border-radius: 15px;">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-grid">
+                            <div class="hero-image-card floating" style="background: transparent;">
+                                <div class="image-placeholder" style="background: transparent;">
+                                    <img src="/static/assets/showcase_garment_1.jpg"
+                                        style="height: 95%; border-radius: 15px;">
+                                </div>
+                            </div>
+                            <div class="hero-image-card floating" style="background: transparent;">
+                                <div class="image-placeholder" style="background: transparent;">
+                                    <img src="/static/assets/showcase_model_1_1.png"
+                                        style="height: 95%; border-radius: 15px;">
+                                </div>
+                            </div>
+                            <div class="hero-image-card floating" style="background: transparent;">
+                                <div class="image-placeholder" style="background: transparent;">
+                                    <img src="/static/assets/showcase_model_1_2.png"
+                                        style="height: 95%; border-radius: 15px;">
+                                </div>
+                            </div>
+                            <div class="hero-image-card floating" style="background: transparent;">
+                                <div class="image-placeholder" style="background: transparent;">
+                                    <img src="/static/assets/showcase_model_1_3.png"
+                                        style="height: 95%; border-radius: 15px;">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-grid">
+                            <div class="hero-image-card floating" style="background: transparent;">
+                                <div class="image-placeholder" style="background: transparent;">
+                                    <img src="/static/assets/showcase_garment_2.png"
+                                        style="height: 95%; border-radius: 15px;">
+                                </div>
+                            </div>
+                            <div class="hero-image-card floating" style="background: transparent;">
+                                <div class="image-placeholder" style="background: transparent;">
+                                    <img src="/static/assets/showcase_model_2_1.png"
+                                        style="height: 95%; border-radius: 15px;">
+                                </div>
+                            </div>
+                            <div class="hero-image-card floating" style="background: transparent;">
+                                <div class="image-placeholder" style="background: transparent;">
+                                    <img src="/static/assets/showcase_model_2_2.png"
+                                        style="height: 95%; border-radius: 15px;">
+                                </div>
+                            </div>
+                            <div class="hero-image-card floating" style="background: transparent;">
+                                <div class="image-placeholder" style="background: transparent;">
+                                    <img src="/static/assets/showcase_model_2_3.png"
+                                        style="height: 95%; border-radius: 15px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <p class="lead text-center fade-in" style="color: var(--primary-gold); font-weight: bold;">
+                FAQ's</p>
+            <h2 class="section-title fade-in">Frequently Asked Questions</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item fade-in">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq1">
+                                    What kinds of clothing can I upload for AI visualization?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    You can feel free to post any category of clothes, starting with dresses, suits, and
+                                    jeans with flowing and draping fit. Content should cover from you until how from and
+                                    being image images for the highest possible quality.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item fade-in">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq2">
+                                    What amount of time is taken to produce images?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Our AI typically processes images within 2-5 minutes depending on complexity and
+                                    current server load.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item fade-in">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq3">
+                                    Can I use these generated images on various platforms?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, all generated images come with commercial usage rights for your business needs.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item fade-in">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq4">
+                                    Do you have any recommended format when it comes to image uploads?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    We recommend high-resolution images in JPG or PNG format with good lighting and
+                                    clear product visibility.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="mobile-app-section">
+            <!-- Decorative Elements -->
+            <div class="decorative-shapes">
+                <div class="shape shape1"></div>
+                <div class="shape shape2"></div>
+                <div class="shape shape3"></div>
+            </div>
+
+            <!-- Mobile Icon -->
+            <div class="mobile-icon">
+                <i class="fas fa-mobile-alt"></i>
+            </div>
+
+            <!-- Feature Icons -->
+            <div class="feature-icons">
+                <div class="feature-icon">
+                    <i class="fas fa-camera"></i>
+                </div>
+                <div class="feature-icon">
+                    <i class="fas fa-magic"></i>
+                </div>
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="mobile-app-content">
+                <h2>Walk into the Future of Fashion Imagery with Stylic</h2>
+                <p>
+                    Get ready to realise the full potential of product photography, which is both time and
+                    cost-effective, not to mention as realistic as possible.
+                </p>
+
+                <div class="app-buttons">
+                    <a href="https://app.stylic.ai/" class="btn-try-now">
+                        <i class="fas fa-play"></i>
+                        Try Now
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Final CTA Section -->
+    <!-- <section class="py-5" style="background: linear-gradient(135deg, var(--primary-gold), #e6c799);">
+        <div class="container text-center">
+            <div class="fade-in">
+                <h2 class="text-white mb-3">Walk into the Future of Fashion Imagery with Stylic</h2>
+                <button class="btn btn-dark btn-lg">Schedule a Demo</button>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <img src="/static/assets/footer_logo.png" style="height: 40px; margin-bottom: 30px;">
+                    <p class="mb-4" style="margin-bottom: 50px;">STYLIC Design Innovation to fashion photography world
+                        with a technology that
+                        delivers professional results for boutiques and fashion enterprises. AI-driven photography
+                        solutions that enhance your marketing campaigns.</p>
+                    <div class="d-flex gap-3">
+                        <a href="https://www.facebook.com/stylicai" class="text-decoration-none">
+                            <i class="fab fa-facebook fa-lg" style="color: var(--primary-gold);"></i>
+                        </a>
+                        <!-- <a href="#" class="text-decoration-none">
+                            <i class="fab fa-twitter fa-lg" style="color: var(--primary-gold);"></i>
+                        </a> -->
+                        <a href="https://www.instagram.com/stylicai/" class="text-decoration-none">
+                            <i class="fab fa-instagram fa-lg" style="color: var(--primary-gold);"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/company/stylicai/" class="text-decoration-none">
+                            <i class="fab fa-linkedin fa-lg" style="color: var(--primary-gold);"></i>
+                        </a>
+                    </div>
+                </div>
+<div class="col-lg-4 col-md-6 mb-4" style="padding-left: 50px;">
+                    <h2 style="margin-bottom: 30px;">Contact Us</h2>
+                    <div class="d-flex align-items-center mb-2 ">
+                        <i class="fas fa-phone me-3" style="color: var(--primary-gold);"></i>
+                        <span>+91 95106 74528</span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-envelope me-3" style="color: var(--primary-gold);"></i>
+                        <span>info@stylic.ai</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-12 mb-4">
+                    <h2 style="margin-bottom: 30px;">Newsletter</h2>
+                    <p>Subscribe to receive updates on the<br> latest news!</p>
+                    <form method="post" enctype="multipart/form-data" action="/news-letter">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Enter your email">
+                            <button class="btn btn-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <hr class="my-4" style="border-color: rgba(255, 255, 255, 0.1);">
+
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0 small">&copy; 2024 <a href="/"
+                            style="color: var(--primary-gold); font-weight: bold;">STYLIC.</a> All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="d-flex justify-content-md-end gap-4">
+                        <a href="/terms-and-condition" class="small"
+                            style="color: var(--primary-gold); font-weight: bold;">Terms of Service</a>
+                        <a href="/privacy-policy" class="small"
+                            style="color: var(--primary-gold); font-weight: bold;">Privacy Policy</a>
+                        <a href="/cancellation-refund-policy" class="small"
+                            style="color: var(--primary-gold); font-weight: bold;">Cancellation & Refund</a>
+                        <a href="/contact-us" class="small"
+                            style="color: var(--primary-gold); font-weight: bold;">Product Support</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="position-fixed top-0 end-0 p-3" style="z-index: 1090">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="toast align-items-center text-bg-{{ category if category else 'primary' }} border-0 show"
+            role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
+            <div class="d-flex">
+                <div class="toast-body">
+                    {{ message }}
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animation elements
+        document.addEventListener('DOMContentLoaded', function () {
+            const animatedElements = document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .scale-in');
+            animatedElements.forEach(el => observer.observe(el));
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add hover effects to cards
+        document.querySelectorAll('.step-card, .hero-image-card').forEach(card => {
+            card.addEventListener('mouseenter', function () {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+
+            card.addEventListener('mouseleave', function () {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', function () {
+            const scrolled = window.pageYOffset;
+            const heroImages = document.querySelector('.hero-images');
+            if (heroImages) {
+                heroImages.style.transform = `translateY(${scrolled * 0.1}px)`;
+            }
+        });
+
+        // Dynamic counter animation (if you want to add counters)
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+
+            const timer = setInterval(() => {
+                start += increment;
+                element.textContent = Math.floor(start);
+
+                if (start >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                }
+            }, 16);
+        }
+
+        // Add loading animation
+        window.addEventListener('load', function () {
+            document.body.classList.add('loaded');
+        });
+
+        // Enhanced button hover effects
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('mouseenter', function () {
+                this.style.transform = 'translateY(-2px)';
+            });
+
+            button.addEventListener('mouseleave', function () {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Add click ripple effect to buttons
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function (e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+
+                this.appendChild(ripple);
+
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // Add stagger animation to feature list
+        const featureItems = document.querySelectorAll('.feature-list li');
+        featureItems.forEach((item, index) => {
+            item.style.animationDelay = `${index * 0.1}s`;
+        });
+
+        // Enhanced product showcase interaction
+        document.querySelectorAll('.product-item').forEach(item => {
+            item.addEventListener('mouseenter', function () {
+                this.style.transform = 'translateY(-10px) scale(1.05)';
+                this.style.zIndex = '10';
+            });
+
+            item.addEventListener('mouseleave', function () {
+                this.style.transform = 'translateY(0) scale(1)';
+                this.style.zIndex = '1';
+            });
+        });
+
+        // Add typing animation to hero text (optional)
+        function typeWriter(element, text, speed = 50) {
+            let i = 0;
+            element.innerHTML = '';
+
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Mobile menu enhancement
+        const navbarToggler = document.querySelector('.navbar-toggler');
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+
+        if (navbarToggler && navbarCollapse) {
+            navbarToggler.addEventListener('click', function () {
+                this.classList.toggle('active');
+            });
+        }
+
+        // Add performance optimization
+        let ticking = false;
+
+        function updateScrollPosition() {
+            // Navbar scroll effect with throttling
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', function () {
+            if (!ticking) {
+                requestAnimationFrame(updateScrollPosition);
+                ticking = true;
+            }
+        });
+    </script>
+    <script>
+        // Enhanced button interactions
+        document.addEventListener('DOMContentLoaded', function () {
+            const tryNowBtn = document.querySelector('.btn-try-now');
+            const appStoreBtn = document.querySelector('.btn-app-store');
+
+            // Add click ripple effect
+            function createRipple(event) {
+                const button = event.currentTarget;
+                const circle = document.createElement('span');
+                const diameter = Math.max(button.clientWidth, button.clientHeight);
+                const radius = diameter / 2;
+
+                circle.style.width = circle.style.height = `${diameter}px`;
+                circle.style.left = `${event.clientX - button.offsetLeft - radius}px`;
+                circle.style.top = `${event.clientY - button.offsetTop - radius}px`;
+                circle.classList.add('ripple');
+
+                const ripple = button.getElementsByClassName('ripple')[0];
+                if (ripple) {
+                    ripple.remove();
+                }
+
+                button.appendChild(circle);
+            }
+
+            // Add ripple effect styles
+            const style = document.createElement('style');
+            style.textContent = `
+                .ripple {
+                    position: absolute;
+                    border-radius: 50%;
+                    background-color: rgba(255, 255, 255, 0.3);
+                    transform: scale(0);
+                    animation: ripple-animation 0.6s linear;
+                    pointer-events: none;
+                }
+                
+                @keyframes ripple-animation {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+
+            // Add event listeners
+            // if (tryNowBtn) {
+            //     tryNowBtn.addEventListener('click', createRipple);
+            // }
+
+            if (appStoreBtn) {
+                appStoreBtn.addEventListener('click', createRipple);
+            }
+
+            // Intersection Observer for animations
+            const observerOptions = {
+                threshold: 0.3,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function (entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-in');
+
+                        // Trigger sequential animations
+                        const elements = entry.target.querySelectorAll('.mobile-app-content > *');
+                        elements.forEach((el, index) => {
+                            setTimeout(() => {
+                                el.style.animationDelay = `${index * 0.2}s`;
+                                el.classList.add('fade-in-up');
+                            }, index * 100);
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            const mobileSection = document.querySelector('.mobile-app-section');
+            if (mobileSection) {
+                observer.observe(mobileSection);
+            }
+
+            // Add hover sound effect (optional)
+            const buttons = document.querySelectorAll('.btn-try-now, .btn-app-store');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function () {
+                    // Optional: Add hover sound
+                    // new Audio('hover-sound.mp3').play().catch(() => {});
+                });
+            });
+
+            // Smooth scroll to top when clicking Try Now (you can customize this)
+            // if (tryNowBtn) {
+            //     tryNowBtn.addEventListener('click', function(e) {
+            //         e.preventDefault();
+            //         // Add your custom action here
+            //         console.log('Try Now clicked!');
+            //         // Example: Scroll to top or open modal
+            //         // window.scrollTo({top: 0, behavior: 'smooth'});
+            //     });
+            // }
+
+            // App Store button tracking
+            if (appStoreBtn) {
+                appStoreBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    // Add your app store link here
+                    console.log('App Store clicked!');
+                    // window.open('https://apps.apple.com/your-app', '_blank');
+                });
+            }
+        });
+    </script>
+    <style>
+        /* Mobile App Section */
+        .mobile-app-section {
+            background: linear-gradient(135deg, var(--dark-navy) 0%, #2c3e50 100%);
+            border-radius: 25px;
+            padding: 4rem 3rem;
+            margin: 2rem 0;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Background Pattern */
+        .mobile-app-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.5" fill="%23D4A574" opacity="0.15"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+            opacity: 0.4;
+        }
+
+        /* Floating Elements */
+        .mobile-app-section::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(212, 165, 116, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212, 165, 116, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 60% 30%, rgba(212, 165, 116, 0.06) 0%, transparent 50%);
+            animation: floatingGradient 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatingGradient {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .mobile-app-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .mobile-app-section h2 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff, var(--primary-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .mobile-app-section p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 3rem;
+            line-height: 1.6;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        /* Button Container */
+        .app-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        /* Try Now Button */
+        .btn-try-now {
+            background: var(--primary-gold);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(212, 165, 116, 0.3);
+        }
+
+        .btn-try-now:hover {
+            background: #c19660;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(212, 165, 116, 0.4);
+            color: white;
+        }
+
+        .btn-try-now::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-try-now:hover::before {
+            left: 100%;
+        }
+
+        /* App Store Button */
+        .btn-app-store {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-app-store:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+
+        .btn-app-store::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-app-store:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .app-store-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Mobile Icon Animation */
+        .mobile-icon {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2rem;
+            color: var(--primary-gold);
+            opacity: 0.7;
+            animation: phoneBounce 3s ease-in-out infinite;
+        }
+
+        @keyframes phoneBounce {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            25% {
+                transform: translateY(-10px) rotate(-5deg);
+            }
+
+            75% {
+                transform: translateY(-5px) rotate(5deg);
+            }
+        }
+
+        /* Feature Icons */
+        .feature-icons {
+            position: absolute;
+            top: 50%;
+            left: 30px;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            opacity: 0.6;
+        }
+
+        .feature-icon {
+            font-size: 1.5rem;
+            color: var(--primary-gold);
+            animation: iconFloat 4s ease-in-out infinite;
+        }
+
+        .feature-icon:nth-child(2) {
+            animation-delay: 1s;
+        }
+
+        .feature-icon:nth-child(3) {
+            animation-delay: 2s;
+        }
+
+        @keyframes iconFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-15px) scale(1.1);
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-app-section {
+                padding: 3rem 2rem;
+                border-radius: 20px;
+                margin: 1rem;
+            }
+
+            .mobile-app-section h2 {
+                font-size: 2.2rem;
+                margin-bottom: 1rem;
+            }
+
+            .mobile-app-section p {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .app-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .btn-try-now,
+            .btn-app-store {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+
+            .mobile-icon,
+            .feature-icons {
+                display: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .mobile-app-section h2 {
+                font-size: 1.8rem;
+            }
+
+            .mobile-app-section p {
+                font-size: 0.95rem;
+            }
+
+            .btn-try-now {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+
+            .btn-app-store {
+                padding: 0.7rem 2rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Pulse Animation for Call-to-Action */
+        .btn-try-now {
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 8px 25px rgba(212, 165, 116, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 8px 25px rgba(212, 165, 116, 0.5), 0 0 0 10px rgba(212, 165, 116, 0.1);
+            }
+        }
+
+        /* Hover effect for the entire section */
+        .mobile-app-section:hover .mobile-icon {
+            animation-duration: 1.5s;
+        }
+
+        .mobile-app-section:hover .feature-icon {
+            animation-duration: 2s;
+        }
+
+        /* Additional decorative elements */
+        .decorative-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(212, 165, 116, 0.1);
+            animation: floatShape 15s linear infinite;
+        }
+
+        .shape1 {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape2 {
+            width: 60px;
+            height: 60px;
+            top: 70%;
+            right: 15%;
+            animation-delay: 5s;
+        }
+
+        .shape3 {
+            width: 40px;
+            height: 40px;
+            top: 30%;
+            right: 25%;
+            animation-delay: 10s;
+        }
+
+        @keyframes floatShape {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            25% {
+                transform: translateY(-20px) rotate(90deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(180deg);
+            }
+
+            75% {
+                transform: translateY(-15px) rotate(270deg);
+            }
+        }
+    </style>
+
+    <style>
+        /* Additional CSS for enhanced animations */
+        .loaded {
+            opacity: 1;
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        .navbar-toggler.active {
+            transform: rotate(90deg);
+        }
+
+        .model-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            animation: modelFadeIn 0.6s ease forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .model-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .model-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .model-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .model-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .model-card:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        .model-card:nth-child(6) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes modelFadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .model-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(212, 165, 116, 0.3);
+            z-index: 10;
+        }
+
+        .model-image {
+            width: 100%;
+            height: 200px;
+            position: relative;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+
+        .model-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .model-card:hover .model-image img {
+            transform: scale(1.1);
+        }
+
+        .model-overlay {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .model-card:hover .model-overlay {
+            opacity: 1;
+        }
+
+        .style-tag {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        /* Generation Stats */
+        .generation-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            display: block;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Connecting Lines Animation */
+        .transformation-container::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 25%;
+            right: 25%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold), var(--primary-gold), transparent);
+            transform: translateY(-50%);
+            animation: flowLine 3s infinite;
+        }
+
+        @keyframes flowLine {
+            0% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0.3;
+            }
+        }
+
+        /* Arrow Animation */
+        .transformation-container::after {
+            content: '→';
+            position: absolute;
+            top: 50%;
+            left: 35%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            color: var(--primary-gold);
+            animation: arrowPulse 2s infinite;
+        }
+
+        @keyframes arrowPulse {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .model-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .transformation-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                text-align: center;
+            }
+
+            .transformation-container::before,
+            .transformation-container::after {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .transformation-showcase {
+                padding: 4rem 0;
+                min-height: auto;
+            }
+
+            .model-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .model-image {
+                height: 150px;
+            }
+
+            .generation-stats {
+                gap: 2rem;
+            }
+
+            .stat-number {
+                font-size: 1.5rem;
+            }
+
+            .garment-image {
+                width: 150px;
+                height: 210px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .model-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .generation-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Loading Animation for Model Cards */
+        .model-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 2s infinite;
+            z-index: 1;
+        }
+
+        .model-card:hover::before {
+            animation-play-state: paused;
+        }
+
+        /* Enhanced Button Styles for CTA */
+        .transformation-showcase .btn {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .transformation-showcase .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+            z-index: -1;
+        }
+
+        .transformation-showcase .btn:hover::before {
+            left: 100%;
+        }
+
+        /* Particle Animation Background */
+        .transformation-showcase::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(2px 2px at 20px 30px, rgba(212, 165, 116, 0.3), transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(212, 165, 116, 0.2), transparent),
+                radial-gradient(1px 1px at 90px 40px, rgba(212, 165, 116, 0.4), transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(212, 165, 116, 0.3), transparent),
+                radial-gradient(2px 2px at 160px 30px, rgba(212, 165, 116, 0.2), transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: particleFloat 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(0px);
+            }
+
+            100% {
+                transform: translateY(-100px);
+            }
+        }
+
+        /* Gallery Section Styles */
+        .gallery-section {
+            padding: 6rem 0;
+        }
+
+        /* Before/After Slider */
+        .before-after-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .before-after-slider {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .before-image,
+        .after-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .before-image img,
+        .after-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .after-image {
+            clip-path: inset(0 50% 0 0);
+            transition: clip-path 0.3s ease;
+        }
+
+        .image-label {
+            position: absolute;
+            top: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .before-image .image-label {
+            left: 20px;
+        }
+
+        .after-image .image-label {
+            right: 20px;
+        }
+
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background: var(--primary-gold);
+            transform: translateX(-50%);
+            cursor: ew-resize;
+            transition: left 0.3s ease;
+        }
+
+        .slider-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-gold);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(212, 165, 116, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .slider-button:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 0 8px 25px rgba(212, 165, 116, 0.4);
+        }
+
+        /* Gallery Cards */
+        .gallery-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 500px;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 2rem 1.5rem 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-card:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h5 {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .gallery-overlay p {
+            margin: 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Carousel Custom Styles */
+        .carousel-indicators {
+            bottom: -50px;
+        }
+
+        .carousel-indicators button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary-gold);
+            opacity: 0.5;
+            margin: 0 5px;
+        }
+
+        .carousel-indicators button.active {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 50px;
+            height: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-gold);
+            border-radius: 50%;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-control-prev:hover,
+        .carousel-control-next:hover {
+            opacity: 1;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-control-prev {
+            left: -25px;
+        }
+
+        .carousel-control-next {
+            right: -25px;
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Enhanced mobile responsiveness for gallery */
+        @media (max-width: 768px) {
+            .before-after-slider {
+                height: 300px;
+            }
+
+            .gallery-card {
+                height: 500px;
+            }
+
+            .carousel-control-prev,
+            .carousel-control-next {
+                display: none;
+            }
+
+            .gallery-overlay {
+                transform: translateY(0);
+                background: rgba(0, 0, 0, 0.7);
+                padding: 1rem;
+            }
+        }
+
+        /* Hover effects for mobile */
+        @media (hover: none) {
+            .gallery-overlay {
+                transform: translateY(0);
+                background: rgba(0, 0, 0, 0.7);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .step-card {
+                padding: 2rem 1rem;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+            }
+        }
+
+        /* Dark mode support (optional) */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --text-dark: #ffffff;
+                --text-light: #b0b0b0;
+                --light-gray: #2a2a2a;
+            }
+        }
+
+        /* Accessibility improvements */
+        .btn:focus,
+        .nav-link:focus {
+            outline: 2px solid var(--primary-gold);
+            outline-offset: 2px;
+        }
+
+        /* Print styles */
+        @media print {
+
+            .navbar,
+            .footer,
+            .btn {
+                display: none !important;
+            }
+        }
+    </style>
+</body>
+
+</html>

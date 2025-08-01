@@ -1,0 +1,9 @@
+pymongo
+requests
+Flask
+Flask-Cors
+python-dotenv
+secure-smtplib
+requests==2.31.0
+openai
+pillow

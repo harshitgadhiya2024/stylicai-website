@@ -1,0 +1,2256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STYLIC Pricing - AI Fashion Photography Credits</title>
+    <meta name="description"
+        content="Choose the perfect credit plan for your AI fashion photography needs. Flexible pricing for all business sizes.">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-gold: #AA9431;
+            --dark-navy: #152C52;
+            --light-gray: #f8f9fa;
+            --text-dark: #2c3e50;
+            --text-light: #6c757d;
+            --gradient-primary: linear-gradient(135deg, var(--primary-gold), #e6c799);
+            --gradient-dark: linear-gradient(135deg, var(--dark-navy), #2c3e50);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(212, 165, 116, 0.1);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 2rem;
+            color: var(--primary-gold) !important;
+            letter-spacing: -1px;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--text-dark) !important;
+            font-weight: 500;
+            margin: 0 1rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--primary-gold) !important;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: var(--primary-gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-pricing {
+            background: var(--gradient-dark);
+            padding: 8rem 0 6rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-pricing::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="pricing-grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23D4A574" stroke-width="0.5" opacity="0.3"/></pattern></defs><rect width="100" height="100" fill="url(%23pricing-grid)"/></svg>');
+            opacity: 0.4;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-pricing h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff, var(--primary-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-pricing .lead {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 6rem 0;
+            background: white;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary-gold);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .service-card h4 {
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .credit-info {
+            background: var(--light-gray);
+            border-radius: 15px;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .credit-cost {
+            font-weight: 700;
+            color: var(--primary-gold);
+            font-size: 1.1rem;
+        }
+
+        .service-status {
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-available {
+            background: rgba(40, 167, 69, 0.1);
+            color: #28a745;
+        }
+
+        .status-upcoming {
+            background: rgba(255, 193, 7, 0.1);
+            color: #ffc107;
+        }
+
+        /* Pricing Plans Section */
+        .pricing-section {
+            padding: 6rem 0;
+            background: var(--light-gray);
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 25px;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card.popular {
+            border: 3px solid var(--primary-gold);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.popular::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--primary-gold);
+            color: white;
+            padding: 0.5rem 3rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transform: rotate(45deg);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.15);
+        }
+
+        .pricing-card.popular:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .credits-amount {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .credits-label {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .price-amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .price-per-credit {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-gold);
+            border: none;
+            padding: 0.7rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            background: #c19660;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(212, 165, 116, 0.3);
+        }
+
+        .btn-outline-primary {
+            border: 2px solid var(--primary-gold);
+            color: var(--primary-gold);
+            padding: 0.7rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--primary-gold);
+            border-color: var(--primary-gold);
+            transform: translateY(-2px);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 6rem 0;
+            background: white;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--light-gray);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            background: rgba(212, 165, 116, 0.1);
+            transform: translateX(10px);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        /* Free Trial Section */
+        .free-trial-section {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .free-trial-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="trial-pattern" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23trial-pattern)"/></svg>');
+            animation: patternMove 20s linear infinite;
+        }
+
+        @keyframes patternMove {
+            0% {
+                transform: translateX(0) translateY(0);
+            }
+
+            100% {
+                transform: translateX(20px) translateY(20px);
+            }
+        }
+
+        .free-trial-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 4rem;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .trial-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        .trial-badge i {
+            font-size: 1.1rem;
+        }
+
+        .trial-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .trial-description {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .trial-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .trial-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .trial-feature i {
+            color: #28a745;
+            font-size: 1.1rem;
+        }
+
+        .trial-value {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .value-text {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: inline-block;
+            box-shadow: 0 8px 25px rgba(212, 165, 116, 0.3);
+        }
+
+        .trial-cta {
+            text-align: center;
+        }
+
+        .btn-free-trial {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            border: none;
+            color: white;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 12px 35px rgba(40, 167, 69, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-free-trial:hover {
+            background: linear-gradient(135deg, #218838, #1ea886);
+            transform: translateY(-3px);
+            box-shadow: 0 18px 45px rgba(40, 167, 69, 0.4);
+            color: white;
+        }
+
+        .btn-free-trial::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-free-trial:hover::before {
+            left: 100%;
+        }
+
+        .trial-note {
+            margin-top: 1rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Credit Showcase */
+        .credits-showcase {
+            position: relative;
+        }
+
+        .credit-counter {
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 3rem;
+            box-shadow: 0 15px 40px rgba(212, 165, 116, 0.3);
+            position: relative;
+            animation: floatCredit 3s ease-in-out infinite;
+        }
+
+        .credit-counter::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 3px solid var(--primary-gold);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes floatCredit {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .counter-number {
+            font-size: 4rem;
+            font-weight: 900;
+            color: white;
+            line-height: 1;
+        }
+
+        .counter-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .credit-examples {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .example-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(212, 165, 116, 0.1);
+            padding: 1rem;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .example-item:hover {
+            background: rgba(212, 165, 116, 0.2);
+            transform: translateX(10px);
+        }
+
+        .example-item i {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .example-item span {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Free Trial Modal */
+        .modal-free-trial .modal-content {
+            border-radius: 25px;
+            border: none;
+            overflow: hidden;
+        }
+
+        .modal-free-trial .modal-header {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 2rem;
+        }
+
+        .modal-free-trial .modal-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .signup-form .form-floating {
+            margin-bottom: 1.5rem;
+        }
+
+        .signup-form .form-control {
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+            padding: 1rem;
+        }
+
+        .signup-form .form-control:focus {
+            border-color: #28a745;
+            box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+        }
+
+        /* Responsive Design for Free Trial */
+        @media (max-width: 992px) {
+            .free-trial-card {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                padding: 3rem;
+            }
+
+            .trial-title {
+                font-size: 2.5rem;
+            }
+
+            .credit-counter {
+                width: 150px;
+                height: 150px;
+            }
+
+            .counter-number {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .free-trial-section {
+                padding: 4rem 0;
+            }
+
+            .free-trial-card {
+                padding: 2rem;
+                margin: 1rem;
+            }
+
+            .trial-title {
+                font-size: 2rem;
+            }
+
+            .trial-description {
+                font-size: 1rem;
+            }
+
+            .trial-features {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-free-trial {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+                width: 100%;
+            }
+
+            .credit-counter {
+                width: 120px;
+                height: 120px;
+                margin-bottom: 2rem;
+            }
+
+            .counter-number {
+                font-size: 2.5rem;
+            }
+
+            .counter-label {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .trial-title {
+                font-size: 1.8rem;
+            }
+
+            .example-item {
+                padding: 0.8rem;
+            }
+
+            .example-item i {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+        }
+
+        .feature-text {
+            flex: 1;
+        }
+
+        .feature-text h6 {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .feature-text p {
+            margin: 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 6rem 0;
+            background: var(--light-gray);
+        }
+
+        .accordion-button {
+            background: white;
+            border: none;
+            box-shadow: none;
+            font-weight: 600;
+            color: var(--text-dark);
+            padding: 1.5rem 2rem;
+            border-radius: 15px !important;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background: var(--primary-gold);
+            color: white;
+        }
+
+        .accordion-item {
+            border: none;
+            border-radius: 15px !important;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Purchase Modal Styles */
+        .modal-content {
+            border-radius: 25px;
+            border: none;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Free Trial Section */
+        .free-trial-section {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #152C52 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .free-trial-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="trial-pattern" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23trial-pattern)"/></svg>');
+            animation: patternMove 20s linear infinite;
+        }
+
+        @keyframes patternMove {
+            0% {
+                transform: translateX(0) translateY(0);
+            }
+
+            100% {
+                transform: translateX(20px) translateY(20px);
+            }
+        }
+
+        .free-trial-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 4rem;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .trial-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        .trial-badge i {
+            font-size: 1.1rem;
+        }
+
+        .trial-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .trial-description {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .trial-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .trial-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .trial-feature i {
+            color: #28a745;
+            font-size: 1.1rem;
+        }
+
+        .trial-value {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .value-text {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: inline-block;
+            box-shadow: 0 8px 25px rgba(212, 165, 116, 0.3);
+        }
+
+        .trial-cta {
+            text-align: center;
+        }
+
+        .btn-free-trial {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            border: none;
+            color: white;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 12px 35px rgba(40, 167, 69, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-free-trial:hover {
+            background: linear-gradient(135deg, #218838, #1ea886);
+            transform: translateY(-3px);
+            box-shadow: 0 18px 45px rgba(40, 167, 69, 0.4);
+            color: white;
+        }
+
+        .btn-free-trial::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-free-trial:hover::before {
+            left: 100%;
+        }
+
+        .trial-note {
+            margin-top: 1rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .modal-header {
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 25px 25px 0 0;
+            border-bottom: none;
+            padding: 2rem;
+        }
+
+        .modal-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .btn-close {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            opacity: 1;
+        }
+
+        .pricing-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            background: var(--light-gray);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .pricing-row:hover {
+            background: rgba(212, 165, 116, 0.1);
+            transform: translateX(5px);
+        }
+
+        .pricing-row input[type="radio"]:checked+label {
+            color: var(--primary-gold);
+            font-weight: 700;
+        }
+
+        .credit-label {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .credit-meta {
+            text-align: right;
+        }
+
+        .credit-meta span {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+        }
+
+        .credit-meta small {
+            display: block;
+            color: var(--text-light);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .footer {
+            background: var(--dark-navy);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer h5 {
+            color: var(--primary-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: var(--primary-gold);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-pricing h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-pricing .lead {
+                font-size: 1.1rem;
+            }
+
+            .pricing-card.popular {
+                transform: none;
+                margin-bottom: 2rem;
+            }
+
+            .pricing-card.popular:hover {
+                transform: translateY(-10px);
+            }
+
+            .service-card,
+            .pricing-card {
+                padding: 2rem;
+                margin-bottom: 2rem;
+            }
+
+            .credits-amount {
+                font-size: 2.5rem;
+            }
+
+            .price-amount {
+                font-size: 2rem;
+            }
+
+            .free-trial-section {
+                padding: 4rem 0;
+            }
+
+            .free-trial-card {
+                padding: 2rem;
+                margin: 1rem;
+            }
+
+            .trial-title {
+                font-size: 2rem;
+            }
+
+            .trial-description {
+                font-size: 1rem;
+            }
+
+            .trial-features {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-free-trial {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-pricing {
+                padding: 6rem 0 4rem;
+            }
+
+            .hero-pricing h1 {
+                font-size: 2rem;
+            }
+
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+
+            .services-section,
+            .pricing-section,
+            .features-section,
+            .faq-section {
+                padding: 4rem 0;
+            }
+
+            .credit-meta {
+                font-size: 0.9rem;
+            }
+
+            .pricing-row {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/"><img src="/static/assets/logo.png" style="width: 140px;"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about-us">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/pricing">Pricing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/contact-us">Contact Us</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="https://app.stylic.ai/" class="btn btn-primary me-2">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-pricing">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Pricing</h1>
+                <p class="lead">Pay only for what you use. Our flexible credit system gives you complete control over
+                    your AI fashion photography costs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Services Section -->
+    <section class="services-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 mb-4 fade-in">AI Services & Credit Usage</h2>
+                <p class="lead text-muted fade-in">Each service uses credits based on complexity and processing power
+                    required</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card fade-in">
+                        <div class="service-icon">
+                            <i class="fas fa-tshirt"></i>
+                        </div>
+                        <h4>AI Apparel Image Generate</h4>
+                        <p>Transform flat product photos into stunning apparel imagery with realistic lighting and
+                            styling.</p>
+                        <div class="credit-info">
+                            <span>Credit Usage:</span>
+                            <span class="credit-cost">1 Image / 1 Credit</span>
+                        </div>
+                        <span class="service-status status-available">Available Now</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card fade-in">
+                        <div class="service-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <h4>AI Product Photoshoot</h4>
+                        <p>Generate professional product photography with various backgrounds and angles. Credit usage
+                            varies by product category.</p>
+                        <div class="credit-info">
+                            <span>Credit Usage:</span>
+                            <span class="credit-cost">1 Image / 1 Credit</span>
+                        </div>
+                        <span class="service-status status-upcoming">Coming Soon</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card fade-in">
+                        <div class="service-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h4>AI Model Generation</h4>
+                        <p>Create realistic human models wearing your products in various poses and settings.</p>
+                        <div class="credit-info">
+                            <span>Credit Usage:</span>
+                            <span class="credit-cost">1 Image / 1 Credit</span>
+                        </div>
+                        <span class="service-status status-upcoming">Coming Soon</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card fade-in">
+                        <div class="service-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h4>AI Video Generate</h4>
+                        <p>Create dynamic fashion videos showcasing your products in motion with AI-generated models.
+                        </p>
+                        <div class="credit-info">
+                            <span>Credit Usage:</span>
+                            <span class="credit-cost">1 Video / 2 Credits</span>
+                        </div>
+                        <span class="service-status status-upcoming">Coming Soon</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card fade-in">
+                        <div class="service-icon">
+                            <i class="fas fa-expand-arrows-alt"></i>
+                        </div>
+                        <h4>Image Upscaler</h4>
+                        <p>Enhance image resolution and quality using advanced AI upscaling technology.</p>
+                        <div class="credit-info">
+                            <span>Credit Usage:</span>
+                            <span class="credit-cost">1 Image / 1 Credit</span>
+                        </div>
+                        <span class="service-status status-upcoming">Coming Soon</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card fade-in">
+                        <div class="service-icon">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <h4>Background Replacer</h4>
+                        <p>Instantly change or remove backgrounds from your product images with AI precision.</p>
+                        <div class="credit-info">
+                            <span>Credit Usage:</span>
+                            <span class="credit-cost">1 Image / 1 Credit</span>
+                        </div>
+                        <span class="service-status status-upcoming">Coming Soon</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="free-trial-section">
+        <div class="container">
+            <div class="free-trial-card">
+                <div class="trial-content">
+                    <div class="trial-badge">
+                        <i class="fas fa-gift"></i>
+                        <span>Limited Time Offer</span>
+                    </div>
+
+                    <h2 class="trial-title">Start Your AI Fashion Journey Free!</h2>
+                    <p class="trial-description">
+                        New to STYLIC? Get <strong>10 free credits</strong> to explore our AI-powered fashion
+                        photography tools.
+                        No credit card required, no strings attached.
+                    </p>
+
+                    <div class="trial-features">
+                        <div class="trial-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>10 free image generations</span>
+                        </div>
+                        <div class="trial-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Access to all AI tools</span>
+                        </div>
+                        <div class="trial-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>No credit card required</span>
+                        </div>
+                        <div class="trial-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Full commercial rights</span>
+                        </div>
+                    </div>
+
+                    <div class="trial-value">
+                        <span class="value-text">Worth ₹500 - Yours Free!</span>
+                    </div>
+
+                    <div class="trial-cta">
+                        <a class="btn btn-free-trial" href="https://app.stylic.ai" id="freeTrialBtn">
+                            <i class="fas fa-rocket me-2"></i>
+                            Start Free Trial Now
+                        </a>
+                        <p class="trial-note">Join 10,000+ fashion brands already using STYLIC</p>
+                    </div>
+                </div>
+
+                <div class="trial-visual">
+                    <div class="credits-showcase">
+                        <div class="credit-counter">
+                            <div class="counter-number">10</div>
+                            <div class="counter-label">Free Credits</div>
+                        </div>
+                        <div class="credit-examples">
+                            <div class="example-item">
+                                <i class="fas fa-tshirt"></i>
+                                <span>Generate 10 apparel images</span>
+                            </div>
+                            <div class="example-item">
+                                <i class="fas fa-user-tie"></i>
+                                <span>Create 10 model photos</span>
+                            </div>
+                            <div class="example-item">
+                                <i class="fas fa-camera"></i>
+                                <span>10 product photoshoots</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Plans Section -->
+    <section class="pricing-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 mb-4 fade-in">Choose Your Credit Plan</h2>
+                <p class="lead text-muted fade-in">Lifetime credits that never expire. Scale up or down based on your
+                    needs.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card fade-in">
+                        <div class="credits-amount">50</div>
+                        <div class="credits-label">Credits / Lifetime</div>
+                        <div class="price-amount">₹2,500</div>
+                        <div class="price-per-credit">₹50 per credit</div>
+                        <a class="btn btn-outline-primary" href="https://app.stylic.ai/">
+                            Get Started
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card fade-in">
+                        <div class="credits-amount">100</div>
+                        <div class="credits-label">Credits / Lifetime</div>
+                        <div class="price-amount">₹4,500</div>
+                        <div class="price-per-credit">₹45 per credit</div>
+                        <a class="btn btn-outline-primary" href="https://app.stylic.ai/">
+                            Choose Plan
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card popular fade-in">
+                        <div class="credits-amount">500</div>
+                        <div class="credits-label">Credits / Lifetime</div>
+                        <div class="price-amount">₹20,000</div>
+                        <div class="price-per-credit">₹40 per credit</div>
+                        <a class="btn btn-primary" href="https://app.stylic.ai/">
+                            Most Popular
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card fade-in">
+                        <div class="credits-amount">1,000</div>
+                        <div class="credits-label">Credits / Lifetime</div>
+                        <div class="price-amount">₹35,000</div>
+                        <div class="price-per-credit">₹35 per credit</div>
+                        <a class="btn btn-outline-primary" href="https://app.stylic.ai/">
+                            Business Plan
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card fade-in">
+                        <div class="credits-amount">2,500</div>
+                        <div class="credits-label">Credits / Lifetime</div>
+                        <div class="price-amount">₹62,500</div>
+                        <div class="price-per-credit">₹25 per credit</div>
+                        <a class="btn btn-outline-primary" href="https://app.stylic.ai/">
+                            Enterprise
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card fade-in">
+                        <div class="credits-amount">5,000</div>
+                        <div class="credits-label">Credits / Lifetime</div>
+                        <div class="price-amount">₹1,00,000</div>
+                        <div class="price-per-credit">₹20 per credit</div>
+                        <a class="btn btn-outline-primary" href="https://app.stylic.ai/">
+                            Ultimate
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <p class="text-muted">Need a custom plan? <a href="contact.html" class="text-decoration-none"
+                        style="color: var(--primary-gold);">Contact our sales team</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 mb-4 fade-in">Why Choose STYLIC Credits?</h2>
+                <p class="lead text-muted fade-in">Flexible, transparent, and designed for your success</p>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="feature-item fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h6>Volume Discounts</h6>
+                            <p>The more credits you buy, the lower the cost per credit. Save up to 60% with larger
+                                plans.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h6>No Hidden Fees</h6>
+                            <p>What you see is what you pay. No subscription fees, setup costs, or surprise charges.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h6>Flexible Usage</h6>
+                            <p>Use credits across all AI services. Switch between different tools as your needs change.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="feature-item fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h6>Instant Processing</h6>
+                            <p>Generate images in seconds. No waiting in queues or processing delays.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h6>Premium Quality</h6>
+                            <p>Every credit generates professional-grade images suitable for commercial use.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h6>Priority Support</h6>
+                            <p>All credit holders get priority customer support and dedicated assistance.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h6>Full Commercial Rights</h6>
+                            <p>All generated images come with full commercial usage rights and high-res downloads.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 mb-4 fade-in">Frequently Asked Questions</h2>
+                <p class="lead text-muted fade-in">Everything you need to know about our credit system</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="pricingFAQ">
+                        <div class="accordion-item fade-in">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq1">
+                                    How do STYLIC credits work?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#pricingFAQ">
+                                <div class="accordion-body">
+                                    STYLIC credits are a simple pay-per-use system. Each AI service costs a specific
+                                    number of credits - most image generation services cost 1 credit per image, while
+                                    video generation costs 2 credits. You buy credits once and they never expire, giving
+                                    you complete flexibility over when and how you use them.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item fade-in">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq2">
+                                    Do credits expire?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#pricingFAQ">
+                                <div class="accordion-body">
+                                    No! All STYLIC credits are lifetime credits. Once you purchase them, they never
+                                    expire. You can use them at your own pace, whether that's immediately or years from
+                                    now. This gives you complete flexibility and ensures you get full value from your
+                                    investment.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item fade-in">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq3">
+                                    Can I buy more credits later?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#pricingFAQ">
+                                <div class="accordion-body">
+                                    Absolutely! You can purchase additional credits at any time. Your new credits will
+                                    be added to your existing balance. You can start with a smaller plan and upgrade as
+                                    your needs grow, or buy credits in bulk to take advantage of volume discounts.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item fade-in">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq4">
+                                    What happens if I run out of credits?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#pricingFAQ">
+                                <div class="accordion-body">
+                                    When your credits run low, you'll receive notifications in your dashboard. Once
+                                    they're depleted, you'll need to purchase more credits to continue using our AI
+                                    services. Your account and all previous generations remain accessible, but new
+                                    generations require available credits.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item fade-in">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq5">
+                                    Are there any monthly fees?
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#pricingFAQ">
+                                <div class="accordion-body">
+                                    No monthly fees, no subscriptions, no hidden costs! You only pay for the credits you
+                                    purchase. There are no ongoing fees, setup costs, or maintenance charges. This makes
+                                    STYLIC perfect for businesses with varying usage patterns or seasonal needs.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item fade-in">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq6">
+                                    Can I get a refund for unused credits?
+                                </button>
+                            </h2>
+                            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#pricingFAQ">
+                                <div class="accordion-body">
+                                    Since credits never expire, refunds are typically not necessary. However, if you
+                                    have concerns about your purchase or encounter technical issues, please contact our
+                                    support team within 30 days of purchase. We're committed to ensuring you're
+                                    satisfied with your STYLIC experience.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Purchase Modal -->
+    <div class="modal fade" id="purchaseModal" tabindex="-1" aria-labelledby="purchaseModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="purchaseModalLabel">Select Your Credit Plan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <form id="payment-form" style="overflow-y: scroll;">
+                    <div class="modal-body">
+                        <div class="mb-4">
+                            <div class="pricing-row">
+                                <div class="credit-label">
+                                    <input class="form-check-input" type="radio" name="credits" id="c50" value="50">
+                                    <label for="c50"><strong>50 credits</strong> <small class="text-muted">/
+                                            lifetime</small></label>
+                                </div>
+                                <div class="credit-meta">
+                                    <small>₹50 per credit</small>
+                                    <span>₹2,500</span>
+                                </div>
+                            </div>
+
+                            <div class="pricing-row">
+                                <div class="credit-label">
+                                    <input class="form-check-input" type="radio" name="credits" id="c100" value="100">
+                                    <label for="c100"><strong>100 credits</strong> <small class="text-muted">/
+                                            lifetime</small></label>
+                                </div>
+                                <div class="credit-meta">
+                                    <small>₹45 per credit</small>
+                                    <span>₹4,500</span>
+                                </div>
+                            </div>
+
+                            <div class="pricing-row">
+                                <div class="credit-label">
+                                    <input class="form-check-input" type="radio" name="credits" id="c500" value="500">
+                                    <label for="c500"><strong>500 credits</strong> <small class="text-muted">/
+                                            lifetime</small></label>
+                                </div>
+                                <div class="credit-meta">
+                                    <small>₹40 per credit</small>
+                                    <span>₹20,000</span>
+                                </div>
+                            </div>
+
+                            <div class="pricing-row">
+                                <div class="credit-label">
+                                    <input class="form-check-input" type="radio" name="credits" id="c1000" value="1000">
+                                    <label for="c1000"><strong>1000 credits</strong> <small class="text-muted">/
+                                            lifetime</small></label>
+                                </div>
+                                <div class="credit-meta">
+                                    <small>₹35 per credit</small>
+                                    <span>₹35,000</span>
+                                </div>
+                            </div>
+
+                            <div class="pricing-row">
+                                <div class="credit-label">
+                                    <input class="form-check-input" type="radio" name="credits" id="c2500" value="2500">
+                                    <label for="c2500"><strong>2500 credits</strong> <small class="text-muted">/
+                                            lifetime</small></label>
+                                </div>
+                                <div class="credit-meta">
+                                    <small>₹25 per credit</small>
+                                    <span>₹62,500</span>
+                                </div>
+                            </div>
+
+                            <div class="pricing-row">
+                                <div class="credit-label">
+                                    <input class="form-check-input" type="radio" name="credits" id="c5000" value="5000">
+                                    <label for="c5000"><strong>5000 credits</strong> <small class="text-muted">/
+                                            lifetime</small></label>
+                                </div>
+                                <div class="credit-meta">
+                                    <small>₹20 per credit</small>
+                                    <span>₹1,00,000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr>
+                        <!-- Coupon Code -->
+                        <div class="mb-3">
+                            <h6 class="mb-3">Apply Coupon Code</h6>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="coupon" placeholder="Enter coupon code">
+                                <button class="btn btn-primary" type="button" onclick="applyCoupon()">Apply</button>
+                            </div>
+                            <div id="couponMessage" class="form-text text-success mt-1"></div>
+                        </div>
+
+                        <!-- Payment Form -->
+                        <h6 class="mb-3">Payment Details</h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="amount" class="form-label">Amount (₹)</label>
+                                <input type="text" class="form-control" id="amount" name="amount"
+                                    placeholder="Auto-filled" required readonly>
+                            </div>
+                            <div class="col-md-6" style="display: none;">
+                                <label for="credit" class="form-label">Credit</label>
+                                <input type="text" class="form-control" id="credit" name="credit"
+                                    placeholder="Auto-filled" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="name" class="form-label">Name</label>
+                                <input type="text" class="form-control" id="name" name="name" placeholder="John Doe"
+                                    required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" name="email"
+                                    placeholder="john@example.com" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="contact" class="form-label">Contact</label>
+                                <input type="text" class="form-control" id="contact" name="contact"
+                                    placeholder="9999999999" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer" style="margin-bottom: 30px;">
+                        <button type="submit" class="btn btn-success w-100">
+                            <i class="fas fa-lock me-2"></i>Pay Securely Now
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <img src="/static/assets/footer_logo.png" style="height: 40px; margin-bottom: 30px;">
+                    <p class="mb-4" style="margin-bottom: 50px;">STYLIC Design Innovation to fashion photography world
+                        with a technology that
+                        delivers professional results for boutiques and fashion enterprises. AI-driven photography
+                        solutions that enhance your marketing campaigns.</p>
+                    <div class="d-flex gap-3">
+                        <a href="https://www.facebook.com/stylicai" class="text-decoration-none">
+                            <i class="fab fa-facebook fa-lg" style="color: var(--primary-gold);"></i>
+                        </a>
+                        <!-- <a href="#" class="text-decoration-none">
+                            <i class="fab fa-twitter fa-lg" style="color: var(--primary-gold);"></i>
+                        </a> -->
+                        <a href="https://www.instagram.com/stylicai/" class="text-decoration-none">
+                            <i class="fab fa-instagram fa-lg" style="color: var(--primary-gold);"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/company/stylicai/" class="text-decoration-none">
+                            <i class="fab fa-linkedin fa-lg" style="color: var(--primary-gold);"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4" style="padding-left: 50px;">
+                    <h2 style="margin-bottom: 30px;">Contact Us</h2>
+                    <div class="d-flex align-items-center mb-2 ">
+                        <i class="fas fa-phone me-3" style="color: var(--primary-gold);"></i>
+                        <span>+91 95106 74528</span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-envelope me-3" style="color: var(--primary-gold);"></i>
+                        <span>info@stylic.ai</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-12 mb-4">
+                    <h2 style="margin-bottom: 30px; font-weight: bold; color: white;">Newsletter</h2>
+                    <p style="color: #e1e8f0; margin-bottom: 20px;">Subscribe to receive updates on the<br> latest news!
+                    </p>
+
+                    <form method="post" action="/news-letter">
+                        <div
+                            style="display: flex; border-radius: 30px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.3);">
+                            <input type="email" name="email" required placeholder="Enter your email"
+                                style="flex: 1; padding: 15px 20px; border: none; font-size: 1rem; border-top-left-radius: 10px; border-bottom-left-radius: 10px; outline: none;">
+                            <button type="submit"
+                                style="background-color: #b8a238; color: white; font-weight: bold; padding: 0 30px; font-size: 1rem; border: none; border-top-right-radius: 30px; border-bottom-right-radius: 30px; cursor: pointer;">
+                                Subscribe
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+
+            <hr class="my-4" style="border-color: rgba(255, 255, 255, 0.1);">
+
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0 small">&copy; 2024 <a href="/"
+                            style="color: var(--primary-gold); font-weight: bold;">STYLIC.</a> All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="d-flex justify-content-md-end gap-4">
+                        <a href="/terms-and-condition" class="small"
+                            style="color: var(--primary-gold); font-weight: bold;">Terms of Service</a>
+                        <a href="/privacy-policy" class="small"
+                            style="color: var(--primary-gold); font-weight: bold;">Privacy Policy</a>
+                        <a href="/cancellation-refund-policy" class="small"
+                            style="color: var(--primary-gold); font-weight: bold;">Cancellation & Refund</a>
+                        <a href="/contact-us" class="small"
+                            style="color: var(--primary-gold); font-weight: bold;">Product Support</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <div class="position-fixed top-0 end-0 p-3" style="z-index: 1090">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        {% for category, message in messages %}
+        <div class="toast align-items-center text-bg-{{ category if category else 'primary' }} border-0 show"
+            role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
+            <div class="d-flex">
+                <div class="toast-body">
+                    {{ message }}
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Enhanced counter animation for free trial section
+        function animateFreeTrialCounter() {
+            const counter = document.querySelector('.counter-number');
+            if (counter) {
+                let currentNumber = 0;
+                const targetNumber = 10;
+                const duration = 2000; // 2 seconds
+                const increment = targetNumber / (duration / 50);
+
+                const timer = setInterval(() => {
+                    currentNumber += increment;
+                    counter.textContent = Math.floor(currentNumber);
+
+                    if (currentNumber >= targetNumber) {
+                        counter.textContent = targetNumber;
+                        clearInterval(timer);
+
+                        // Add celebration effect
+                        counter.style.transform = 'scale(1.1)';
+                        setTimeout(() => {
+                            counter.style.transform = 'scale(1)';
+                        }, 300);
+                    }
+                }, 50);
+            }
+        }
+
+        // Trigger counter animation when free trial section comes into view
+        const freeTrialObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateFreeTrialCounter();
+                    freeTrialObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const freeTrialSection = document.querySelector('.free-trial-section');
+        if (freeTrialSection) {
+            freeTrialObserver.observe(freeTrialSection);
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animation elements
+        document.addEventListener('DOMContentLoaded', function () {
+            const animatedElements = document.querySelectorAll('.fade-in');
+            animatedElements.forEach(el => observer.observe(el));
+        });
+
+        // Credit prices mapping
+        const creditPrices = {
+            50: 2500,
+            100: 4500,
+            500: 20000,
+            1000: 35000,
+            2500: 62500,
+            5000: 100000
+        };
+
+        // Modal functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            const modal = document.getElementById('purchaseModal');
+            const creditRadios = document.querySelectorAll('input[name="credits"]');
+            const amountField = document.getElementById('amount');
+            const creditField = document.getElementById('credit');
+
+            // Handle pricing buttons click
+            document.querySelectorAll('[data-bs-toggle="modal"]').forEach(button => {
+                button.addEventListener('click', function () {
+                    const credits = this.getAttribute('data-credits');
+                    if (credits) {
+                        // Pre-select the radio button
+                        const radio = document.getElementById(`c${credits}`);
+                        if (radio) {
+                            radio.checked = true;
+                            updatePaymentAmount();
+                        }
+                    }
+                });
+            });
+
+            // Handle radio button changes
+            creditRadios.forEach(radio => {
+                radio.addEventListener('change', updatePaymentAmount);
+            });
+
+            function updatePaymentAmount() {
+                const selectedCredit = document.querySelector('input[name="credits"]:checked');
+                if (selectedCredit) {
+                    const creditValue = parseInt(selectedCredit.value);
+                    const amount = creditPrices[creditValue];
+                    amountField.value = `₹${amount.toLocaleString()}`;
+                    creditField.value = creditValue;
+                }
+            }
+
+            // Coupon functionality
+            window.applyCoupon = function () {
+                const couponInput = document.getElementById('coupon');
+                const couponMessage = document.getElementById('couponMessage');
+                const couponCode = couponInput.value.trim().toUpperCase();
+
+                // Sample coupon codes (replace with actual logic)
+                const coupons = {
+                    'WELCOME10': { discount: 10, type: 'percentage' },
+                    'SAVE500': { discount: 500, type: 'fixed' },
+                    'FIRST50': { discount: 50, type: 'percentage' }
+                };
+
+                if (coupons[couponCode]) {
+                    const coupon = coupons[couponCode];
+                    const selectedCredit = document.querySelector('input[name="credits"]:checked');
+
+                    if (selectedCredit) {
+                        const originalAmount = creditPrices[parseInt(selectedCredit.value)];
+                        let discountedAmount;
+
+                        if (coupon.type === 'percentage') {
+                            discountedAmount = originalAmount - (originalAmount * coupon.discount / 100);
+                        } else {
+                            discountedAmount = originalAmount - coupon.discount;
+                        }
+
+                        amountField.value = `₹${Math.max(0, discountedAmount).toLocaleString()}`;
+                        couponMessage.textContent = `Coupon applied! ${coupon.discount}${coupon.type === 'percentage' ? '%' : '₹'} discount`;
+                        couponMessage.className = 'form-text text-success mt-1';
+                    }
+                } else {
+                    couponMessage.textContent = 'Invalid coupon code';
+                    couponMessage.className = 'form-text text-danger mt-1';
+                }
+            };
+
+            // Form submission
+            document.getElementById('payment-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                const selectedCredit = document.querySelector('input[name="credits"]:checked');
+                if (!selectedCredit) {
+                    alert('Please select a credit plan');
+                    return;
+                }
+
+                // Here you would integrate with your payment gateway
+                alert('Payment integration would go here. This is a demo.');
+            });
+        });
+
+        // Enhanced interactions
+        document.querySelectorAll('.pricing-card').forEach(card => {
+            card.addEventListener('mouseenter', function () {
+                if (!this.classList.contains('popular')) {
+                    this.style.transform = 'translateY(-15px) scale(1.02)';
+                } else {
+                    this.style.transform = 'scale(1.05) translateY(-15px)';
+                }
+            });
+
+            card.addEventListener('mouseleave', function () {
+                if (!this.classList.contains('popular')) {
+                    this.style.transform = 'translateY(0) scale(1)';
+                } else {
+                    this.style.transform = 'scale(1.05) translateY(0)';
+                }
+            });
+        });
+
+        // Service card interactions
+        document.querySelectorAll('.service-card').forEach(card => {
+            card.addEventListener('mouseenter', function () {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+
+            card.addEventListener('mouseleave', function () {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Feature item interactions
+        document.querySelectorAll('.feature-item').forEach(item => {
+            item.addEventListener('mouseenter', function () {
+                this.style.transform = 'translateX(15px)';
+                this.style.background = 'rgba(212, 165, 116, 0.15)';
+            });
+
+            item.addEventListener('mouseleave', function () {
+                this.style.transform = 'translateX(0)';
+                this.style.background = 'var(--light-gray)';
+            });
+        });
+
+        // Pricing row interactions in modal
+        document.addEventListener('click', function (e) {
+            if (e.target.closest('.pricing-row')) {
+                const row = e.target.closest('.pricing-row');
+                const radio = row.querySelector('input[type="radio"]');
+                if (radio) {
+                    radio.checked = true;
+                    // Trigger change event
+                    radio.dispatchEvent(new Event('change'));
+                }
+            }
+        });
+
+        // Button ripple effect
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function (e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+
+                this.appendChild(ripple);
+
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // Loading animation
+        window.addEventListener('load', function () {
+            document.body.style.opacity = '1';
+        });
+    </script>
+
+    <style>
+        /* Additional CSS for interactions */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Loading state */
+        body {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Enhanced mobile responsiveness */
+        @media (max-width: 576px) {
+            .service-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .feature-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .credits-amount {
+                font-size: 2rem;
+            }
+
+            .price-amount {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* High contrast mode */
+        @media (prefers-contrast: high) {
+
+            .service-card,
+            .pricing-card {
+                border: 2px solid var(--text-dark);
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</body>
+
+</html>

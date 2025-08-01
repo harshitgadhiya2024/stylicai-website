@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancellation & Refund Policy - STYLIC AI Fashion Photography</title>
+    <meta name="description"
+        content="STYLIC's Cancellation & Refund Policy - Learn about our refund procedures, credit policies, and cancellation terms.">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-gold: #AA9431;
+            --dark-navy: #152C52;
+            --light-gray: #f8f9fa;
+            --text-dark: #2c3e50;
+            --text-light: #6c757d;
+            --gradient-primary: linear-gradient(135deg, var(--primary-gold), #e6c799);
+            --gradient-dark: linear-gradient(135deg, var(--dark-navy), #2c3e50);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 165, 116, 0.1);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary-gold) !important;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--primary-gold) !important;
+        }
+
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
+            width: 100%;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--text-dark) !important;
+            font-weight: 500;
+            margin: 0 1rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--primary-gold) !important;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: var(--primary-gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--primary-gold);
+            border: none;
+            padding: 0.7rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            background: #c19660;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(212, 165, 116, 0.3);
+        }
+
+        .btn-outline-primary {
+            border: 2px solid var(--primary-gold);
+            color: var(--primary-gold);
+            padding: 0.7rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--primary-gold);
+            border-color: var(--primary-gold);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero-refund {
+            background: var(--gradient-dark);
+            padding: 8rem 0 4rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-refund::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="refund-grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23D4A574" stroke-width="0.5" opacity="0.3"/></pattern></defs><rect width="100" height="100" fill="url(%23refund-grid)"/></svg>');
+            opacity: 0.4;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-refund h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff, var(--primary-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-refund .lead {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .last-updated {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: inline-block;
+        }
+
+        /* Quick Summary Section */
+        .quick-summary {
+            padding: 6rem 0;
+            background: white;
+        }
+
+        .summary-card {
+            background: var(--light-gray);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .summary-item {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .summary-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .summary-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+
+        .summary-item h4 {
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .summary-item p {
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Policy Content */
+        .policy-content {
+            padding: 6rem 0;
+            background: var(--light-gray);
+        }
+
+        .policy-section {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .policy-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+
+        .policy-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .policy-section h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 2rem 0 1rem;
+        }
+
+        .policy-section h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-gold);
+            margin: 1.5rem 0 0.8rem;
+        }
+
+        .policy-section p {
+            margin-bottom: 1.2rem;
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        .policy-section ul,
+        .policy-section ol {
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+        }
+
+        .policy-section li {
+            margin-bottom: 0.8rem;
+            color: var(--text-dark);
+        }
+
+        /* Process Steps */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .step-item {
+            background: var(--light-gray);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+
+        .step-item h5 {
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .step-item p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Highlight Boxes */
+        .info-box {
+            background: rgba(212, 165, 116, 0.1);
+            border-left: 4px solid var(--primary-gold);
+            padding: 1.5rem;
+            border-radius: 0 10px 10px 0;
+            margin: 2rem 0;
+        }
+
+        .info-box h5 {
+            color: var(--primary-gold);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .warning-box {
+            background: rgba(255, 193, 7, 0.1);
+            border-left: 4px solid #ffc107;
+            padding: 1.5rem;
+            border-radius: 0 10px 10px 0;
+            margin: 2rem 0;
+        }
+
+        .warning-box h5 {
+            color: #ffc107;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .success-box {
+            background: rgba(40, 167, 69, 0.1);
+            border-left: 4px solid #28a745;
+            padding: 1.5rem;
+            border-radius: 0 10px 10px 0;
+            margin: 2rem 0;
+        }
+
+        .success-box h5 {
+            color: #28a745;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        /* CTA Section */
+        .refund-cta {
+            padding: 6rem 0;
+            background: var(--gradient-primary);
+            color: white;
+            text-align: center;
+        }
+
+        .refund-cta h2 {
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .refund-cta p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn-contact {
+            background: white;
+            color: var(--primary-gold);
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin: 0 1rem 1rem;
+        }
+
+        .btn-contact:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            color: var(--primary-gold);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-navy);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer h5 {
+            color: var(--primary-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: var(--primary-gold);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-refund h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-refund .lead {
+                font-size: 1rem;
+            }
+
+            .summary-card,
+            .policy-section {
+                padding: 2rem;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-refund {
+                padding: 6rem 0 3rem;
+            }
+
+            .hero-refund h1 {
+                font-size: 2rem;
+            }
+
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+
+            .quick-summary,
+            .policy-content,
+            .refund-cta {
+                padding: 4rem 0;
+            }
+
+            .btn-contact {
+                width: 100%;
+                max-width: 300px;
+                margin: 0.5rem 0;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+
+            .navbar,
+            .footer,
+            .refund-cta {
+                display: none !important;
+            }
+
+            .hero-refund {
+                background: white !important;
+                color: black !important;
+                padding: 2rem 0 !important;
+            }
+
+            .policy-section {
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/"><img src="/static/assets/logo.png" style="width: 140px;"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about-us">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/pricing">Pricing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/contact-us">Contact Us</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="https://app.stylic.ai/" class="btn btn-primary me-2">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-refund">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Cancellation & Refund Policy</h1>
+                <p class="lead">Clear and transparent policies for credit purchases, cancellations, and refunds on the
+                    STYLIC platform.</p>
+                <div class="last-updated">
+                    <i class="fas fa-calendar-check me-2"></i>
+                    Last Updated: Auguest 01, 2025
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Summary Section -->
+    <section class="quick-summary">
+        <div class="container">
+            <div class="summary-card fade-in">
+                <h2 class="display-6 mb-4">Policy Summary</h2>
+                <p class="lead text-muted mb-4">Quick overview of our cancellation and refund policies</p>
+
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <div class="summary-icon">
+                            <i class="fas fa-infinity"></i>
+                        </div>
+                        <h4>Lifetime Credits</h4>
+                        <p>Credits never expire, reducing need for refunds</p>
+                    </div>
+
+                    <div class="summary-item">
+                        <div class="summary-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4>48-Hour Window</h4>
+                        <p>Refund requests must be made within 48 hours</p>
+                    </div>
+
+                    <div class="summary-item">
+                        <div class="summary-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Technical Issues</h4>
+                        <p>Full refunds for unresolved technical problems</p>
+                    </div>
+
+                    <div class="summary-item">
+                        <div class="summary-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h4>24/7 Support</h4>
+                        <p>Always available to help with any concerns</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Policy Content -->
+    <section class="policy-content">
+        <div class="container">
+
+            <!-- Credit Purchase Policy -->
+            <div class="policy-section fade-in">
+                <h2><i class="fas fa-coins text-warning"></i>Credit Purchase Policy</h2>
+
+                <h3>Lifetime Credit System</h3>
+                <p>STYLIC operates on a lifetime credit system designed to provide maximum flexibility:</p>
+                <ul>
+                    <li>All purchased credits are valid for lifetime use with no expiration date</li>
+                    <li>Credits are consumed only when AI generation is successful</li>
+                    <li>Failed generations do not deduct credits from your account</li>
+                    <li>Credits cannot be transferred between accounts</li>
+                </ul>
+
+                <h3>Credit Packages</h3>
+                <p>Available credit packages and their terms:</p>
+                <ul>
+                    <li><strong>50 Credits:</strong> ₹2,500 (₹50 per credit)</li>
+                    <li><strong>100 Credits:</strong> ₹4,500 (₹45 per credit)</li>
+                    <li><strong>500 Credits:</strong> ₹20,000 (₹40 per credit)</li>
+                    <li><strong>1,000 Credits:</strong> ₹35,000 (₹35 per credit)</li>
+                    <li><strong>2,500 Credits:</strong> ₹62,500 (₹25 per credit)</li>
+                    <li><strong>5,000 Credits:</strong> ₹1,00,000 (₹20 per credit)</li>
+                </ul>
+
+                <div class="success-box">
+                    <h5><i class="fas fa-check-circle me-2"></i>No Expiration Benefit</h5>
+                    <p>Since your credits never expire, you can use them at your own pace without worrying about losing
+                        value over time.</p>
+                </div>
+            </div>
+
+            <!-- Refund Policy -->
+            <div class="policy-section fade-in">
+                <h2><i class="fas fa-undo text-info"></i>Refund Policy</h2>
+
+                <h3>When Refunds Are Available</h3>
+                <p>Refunds may be granted in the following circumstances:</p>
+                <ol>
+                    <li><strong>Technical Issues:</strong> When our platform fails to deliver services due to technical
+                        problems</li>
+                    <li><strong>Billing Errors:</strong> Incorrect charges or duplicate transactions</li>
+                    <li><strong>Service Unavailability:</strong> Extended downtime preventing service use</li>
+                    <li><strong>Fraud or Unauthorized Purchases:</strong> Verified fraudulent transactions</li>
+                </ol>
+
+                <h3>When Refunds Are NOT Available</h3>
+                <p>Refunds will generally not be provided for:</p>
+                <ul>
+                    <li>Unused credits (as they never expire)</li>
+                    <li>Dissatisfaction with AI-generated results</li>
+                    <li>Change of mind after successful generation</li>
+                    <li>Account termination due to policy violations</li>
+                    <li>Credits consumed through successful generations</li>
+                </ul>
+
+                <h3>Refund Timeline</h3>
+                <p>Refund requests must be submitted:</p>
+                <ul>
+                    <li><strong>Within 48 hours</strong> of the original purchase</li>
+                    <li><strong>Before using more than 10% of purchased credits</strong></li>
+                    <li><strong>With valid reason</strong> as outlined in our policy</li>
+                </ul>
+
+                <div class="warning-box">
+                    <h5><i class="fas fa-exclamation-triangle me-2"></i>Important Notice</h5>
+                    <p>Refund requests submitted after 48 hours or after significant credit usage will not be eligible
+                        for processing, except in cases of verified technical issues.</p>
+                </div>
+            </div>
+
+            <!-- Cancellation Policy -->
+            <div class="policy-section fade-in">
+                <h2><i class="fas fa-times-circle text-danger"></i>Cancellation Policy</h2>
+
+                <h3>Account Cancellation</h3>
+                <p>You may cancel your STYLIC account at any time:</p>
+                <ul>
+                    <li>No cancellation fees or penalties</li>
+                    <li>Immediate cessation of service access</li>
+                    <li>30-day grace period to download generated content</li>
+                    <li>Unused credits are forfeited (except where prohibited by law)</li>
+                </ul>
+
+                <h3>Service Cancellation</h3>
+                <p>For individual service requests:</p>
+                <ul>
+                    <li>In-progress generations cannot be cancelled</li>
+                    <li>Queued requests can be cancelled before processing begins</li>
+                    <li>Cancelled requests do not consume credits</li>
+                    <li>Credits are immediately returned to your account</li>
+                </ul>
+
+                <h3>Subscription Services (Future)</h3>
+                <p>When subscription services become available:</p>
+                <ul>
+                    <li>Cancel anytime with 30 days notice</li>
+                    <li>Pro-rated refunds for unused subscription periods</li>
+                    <li>Credits purchased separately remain valid</li>
+                    <li>No cancellation fees for subscription services</li>
+                </ul>
+            </div>
+
+            <!-- Refund Process -->
+            <div class="policy-section fade-in">
+                <h2><i class="fas fa-cog text-primary"></i>Refund Request Process</h2>
+
+                <h3>How to Request a Refund</h3>
+                <p>Follow these steps to request a refund:</p>
+
+                <div class="process-steps">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <h5>Contact Support</h5>
+                        <p>Email refunds@stylic.ai or call our support line</p>
+                    </div>
+
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <h5>Provide Details</h5>
+                        <p>Include transaction ID, reason, and supporting documentation</p>
+                    </div>
+
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <h5>Review Process</h5>
+                        <p>Our team reviews your request within 2-3 business days</p>
+                    </div>
+
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <h5>Resolution</h5>
+                        <p>Approved refunds processed within 5-7 business days</p>
+                    </div>
+                </div>
+
+                <h3>Required Information</h3>
+                <p>Please include the following in your refund request:</p>
+                <ul>
+                    <li>Your account email address</li>
+                    <li>Transaction ID or order number</li>
+                    <li>Date of purchase</li>
+                    <li>Amount charged</li>
+                    <li>Detailed reason for refund request</li>
+                    <li>Screenshots or documentation (if applicable)</li>
+                </ul>
+
+                <h3>Processing Time</h3>
+                <p>Refund processing timeline:</p>
+                <ul>
+                    <li><strong>Review:</strong> 2-3 business days</li>
+                    <li><strong>Approval Decision:</strong> 1-2 business days</li>
+                    <li><strong>Payment Processing:</strong> 5-7 business days</li>
+                    <li><strong>Bank Processing:</strong> 3-10 business days (varies by bank)</li>
+                </ul>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="policy-section fade-in">
+                <h2><i class="fas fa-phone text-success"></i>Contact for Refunds</h2>
+
+                <h3>Refund Department</h3>
+                <ul>
+                    <li><strong>Email:</strong> refunds@stylic.ai</li>
+                    <li><strong>Phone:</strong> +91 95106 74528</li>
+                    <li><strong>Hours:</strong> Monday-Friday, 9 AM - 6 PM PST</li>
+                    <li><strong>Response Time:</strong> Within 24 hours</li>
+                </ul>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="policy-section fade-in">
+                <h2><i class="fas fa-question-circle text-info"></i>Frequently Asked Questions</h2>
+
+                <h4>Q: Can I get a refund if I don't like the AI-generated images?</h4>
+                <p><strong>A:</strong> No, refunds are not available for subjective dissatisfaction with AI results.
+                    However, we offer free trials and examples to help you understand our AI capabilities before
+                    purchasing.</p>
+
+                <h4>Q: What if I accidentally bought the wrong credit package?</h4>
+                <p><strong>A:</strong> Contact us within 48 hours if you purchased the wrong package. We may be able to
+                    adjust your order if no credits have been used.</p>
+
+                <h4>Q: Do unused credits get refunded when I cancel my account?</h4>
+                <p><strong>A:</strong> Generally no, unused credits are forfeited upon account cancellation. However,
+                    this may vary based on local consumer protection laws.</p>
+
+                <h4>Q: How long do refunds take to appear in my account?</h4>
+                <p><strong>A:</strong> Approved refunds are processed within 5-7 business days, but may take 3-10
+                    additional business days to appear in your account depending on your bank.</p>
+
+                <h4>Q: Can I get a partial refund if I've used some credits?</h4>
+                <p><strong>A:</strong> Partial refunds are only available in cases of technical issues or billing
+                    errors, and only if less than 10% of credits have been used.</p>
+
+                <h4>Q: What happens to my generated images if I get a refund?</h4>
+                <p><strong>A:</strong> If a refund is approved, you may lose access to images generated with the
+                    refunded credits. Download important content before requesting a refund.</p>
+
+                <div class="success-box">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Pro Tip</h5>
+                    <p>Start with our free trial (10 credits) to test our AI capabilities before making a purchase. This
+                        helps ensure our services meet your expectations.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <img src="/static/assets/footer_logo.png" style="height: 40px; margin-bottom: 30px;">
+                    <p class="mb-4" style="margin-bottom: 50px;">STYLIC Design Innovation to fashion photography world
+                        with a technology that
+                        delivers professional results for boutiques and fashion enterprises. AI-driven photography
+                        solutions that enhance your marketing campaigns.</p>
+                    <div class="d-flex gap-3">
+                        <a href="https://www.facebook.com/stylicai" class="text-decoration-none">
+                            <i class="fab fa-facebook fa-lg" style="color: var(--primary-gold);"></i>
+                        </a>
+                        <!-- <a href="#" class="text-decoration-none">
+                            <i class="fab fa-twitter fa-lg" style="color: var(--primary-gold);"></i>
+                        </a> -->
+                        <a href="https://www.instagram.com/stylicai/" class="text-decoration-none">
+                            <i class="fab fa-instagram fa-lg" style="color: var(--primary-gold);"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/company/stylicai/" class="text-decoration-none">
+                            <i class="fab fa-linkedin fa-lg" style="color: var(--primary-gold);"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" style="padding-left: 50px;">
+                    <h2 style="margin-bottom: 30px;">Contact Us</h2>
+                    <div class="d-flex align-items-center mb-2 ">
+                        <i class="fas fa-phone me-3" style="color: var(--primary-gold);"></i>
+                        <span>+91 95106 74528</span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-envelope me-3" style="color: var(--primary-gold);"></i>
+                        <span>info@stylic.ai</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-12 mb-4">
+                    <h2 style="margin-bottom: 30px;">Newsletter</h2>
+                    <p>Subscribe to receive updates on the<br> latest news!</p>
+                    <form method="post" enctype="multipart/form-data" action="/news-letter">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Enter your email">
+                            <button class="btn btn-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <hr class="my-4" style="border-color: rgba(255, 255, 255, 0.1);">
+
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0 small">&copy; 2024 <a href="/"
+                            style="color: var(--primary-gold); font-weight: bold;">STYLIC.</a> All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="d-flex justify-content-md-end gap-4">
+                        <a href="/terms-and-condition" class="small"
+                            style="color: var(--primary-gold); font-weight: bold;">Terms of Service</a>
+                        <a href="/privacy-policy" class="small"
+                            style="color: var(--primary-gold); font-weight: bold;">Privacy Policy</a>
+                        <a href="/cancellation-refund-policy" class="small"
+                            style="color: var(--primary-gold); font-weight: bold;">Cancellation & Refund</a>
+                        <a href="/contact-us" class="small"
+                            style="color: var(--primary-gold); font-weight: bold;">Product Support</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animation elements
+        document.addEventListener('DOMContentLoaded', function () {
+            const animatedElements = document.querySelectorAll('.fade-in');
+            animatedElements.forEach(el => observer.observe(el));
+        });
+
+        // Refund calculator
+        function createRefundCalculator() {
+            const calculatorHTML = `
+                <div class="refund-calculator mt-4 p-4 bg-light rounded">
+                    <h5><i class="fas fa-calculator me-2"></i>Refund Calculator</h5>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="purchaseAmount" class="form-label">Purchase Amount (₹)</label>
+                            <input type="number" class="form-control" id="purchaseAmount" placeholder="Enter amount">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="creditsUsed" class="form-label">Credits Used</label>
+                            <input type="number" class="form-control" id="creditsUsed" placeholder="Enter credits used">
+                        </div>
+                        <div class="col-12">
+                            <button type="button" class="btn btn-primary" onclick="calculateRefund()">Calculate Eligible Refund</button>
+                        </div>
+                        <div class="col-12">
+                            <div id="refundResult" class="mt-3"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const firstPolicySection = document.querySelector('.policy-section');
+            if (firstPolicySection) {
+                firstPolicySection.insertAdjacentHTML('beforeend', calculatorHTML);
+            }
+        }
+
+        function calculateRefund() {
+            const purchaseAmount = parseFloat(document.getElementById('purchaseAmount').value);
+            const creditsUsed = parseFloat(document.getElementById('creditsUsed').value);
+            const resultDiv = document.getElementById('refundResult');
+
+            if (isNaN(purchaseAmount) || isNaN(creditsUsed)) {
+                resultDiv.innerHTML = '<div class="alert alert-warning">Please enter valid amounts</div>';
+                return;
+            }
+
+            // Determine credit package and total credits
+            let totalCredits;
+            if (purchaseAmount === 2500) totalCredits = 50;
+            else if (purchaseAmount === 4500) totalCredits = 100;
+            else if (purchaseAmount === 20000) totalCredits = 500;
+            else if (purchaseAmount === 35000) totalCredits = 1000;
+            else if (purchaseAmount === 62500) totalCredits = 2500;
+            else if (purchaseAmount === 100000) totalCredits = 5000;
+            else {
+                resultDiv.innerHTML = '<div class="alert alert-warning">Please enter a valid STYLIC package amount</div>';
+                return;
+            }
+
+            const usagePercentage = (creditsUsed / totalCredits) * 100;
+            let refundEligible = false;
+            let refundAmount = 0;
+            let message = '';
+
+            if (usagePercentage <= 10) {
+                refundEligible = true;
+                refundAmount = purchaseAmount * (1 - usagePercentage / 100);
+                message = `<div class="alert alert-success">
+                    <i class="fas fa-check-circle me-2"></i>
+                    <strong>Refund Eligible!</strong><br>
+                    You've used ${usagePercentage.toFixed(1)}% of your credits.<br>
+                    Eligible refund amount: ₹${refundAmount.toFixed(0)}
+                </div>`;
+            } else {
+                message = `<div class="alert alert-danger">
+                    <i class="fas fa-times-circle me-2"></i>
+                    <strong>Not Eligible for Refund</strong><br>
+                    You've used ${usagePercentage.toFixed(1)}% of your credits (over 10% limit).<br>
+                    Refunds only available for usage under 10%.
+                </div>`;
+            }
+
+            resultDiv.innerHTML = message;
+        }
+
+        // Enhanced contact functionality
+        function enhanceContactButtons() {
+            const contactButtons = document.querySelectorAll('.btn-contact');
+
+            contactButtons.forEach(button => {
+                button.addEventListener('click', function (e) {
+                    // Add click tracking
+                    const action = this.textContent.trim();
+                    console.log(`Contact action: ${action}`);
+
+                    // Add ripple effect
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+
+                    ripple.style.width = ripple.style.height = size + 'px';
+                    ripple.style.left = x + 'px';
+                    ripple.style.top = y + 'px';
+                    ripple.classList.add('ripple');
+
+                    this.appendChild(ripple);
+
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+        }
+
+        // FAQ toggle functionality
+        function enhanceFAQ() {
+            const faqQuestions = document.querySelectorAll('h4');
+
+            faqQuestions.forEach(question => {
+                if (question.textContent.startsWith('Q:')) {
+                    question.style.cursor = 'pointer';
+                    question.style.padding = '1rem';
+                    question.style.background = 'var(--light-gray)';
+                    question.style.borderRadius = '10px';
+                    question.style.margin = '1rem 0';
+                    question.style.transition = 'all 0.3s ease';
+
+                    const answer = question.nextElementSibling;
+                    answer.style.marginLeft = '1rem';
+                    answer.style.marginBottom = '2rem';
+
+                    question.addEventListener('click', function () {
+                        const isExpanded = answer.style.display !== 'none';
+                        answer.style.display = isExpanded ? 'none' : 'block';
+
+                        this.style.background = isExpanded ? 'var(--light-gray)' : 'rgba(212, 165, 116, 0.1)';
+
+                        // Add expand/collapse icon
+                        const icon = this.querySelector('i') || document.createElement('i');
+                        icon.className = isExpanded ? 'fas fa-chevron-down float-end' : 'fas fa-chevron-up float-end';
+                        if (!this.querySelector('i')) {
+                            this.appendChild(icon);
+                        }
+                    });
+
+                    // Add initial icon
+                    const icon = document.createElement('i');
+                    icon.className = 'fas fa-chevron-down float-end';
+                    question.appendChild(icon);
+                }
+            });
+        }
+
+        // Refund request modal
+        function createRefundRequestModal() {
+            const modalHTML = `
+                <div class="modal fade" id="refundRequestModal" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header" style="background: var(--gradient-primary); color: white;">
+                                <h5 class="modal-title">
+                                    <i class="fas fa-undo me-2"></i>Request Refund
+                                </h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="refundRequestForm">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="refundEmail" class="form-label">Account Email</label>
+                                            <input type="email" class="form-control" id="refundEmail" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="transactionId" class="form-label">Transaction ID</label>
+                                            <input type="text" class="form-control" id="transactionId" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="purchaseDate" class="form-label">Purchase Date</label>
+                                            <input type="date" class="form-control" id="purchaseDate" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="refundAmount" class="form-label">Amount Paid (₹)</label>
+                                            <input type="number" class="form-control" id="refundAmount" required>
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="refundReason" class="form-label">Reason for Refund</label>
+                                            <select class="form-select" id="refundReason" required>
+                                                <option value="">Select reason...</option>
+                                                <option value="technical">Technical Issues</option>
+                                                <option value="billing">Billing Error</option>
+                                                <option value="fraud">Fraudulent Transaction</option>
+                                                <option value="wrong-package">Wrong Package Purchased</option>
+                                                <option value="other">Other</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="refundDetails" class="form-label">Detailed Explanation</label>
+                                            <textarea class="form-control" id="refundDetails" rows="4" placeholder="Please provide detailed information about your refund request..." required></textarea>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="confirmTerms" required>
+                                                <label class="form-check-label" for="confirmTerms">
+                                                    I understand the refund policy and confirm all information is accurate
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                <button type="button" class="btn btn-primary" onclick="submitRefundRequest()">Submit Refund Request</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.body.insertAdjacentHTML('beforeend', modalHTML);
+        }
+
+        function submitRefundRequest() {
+            const form = document.getElementById('refundRequestForm');
+            if (form.checkValidity()) {
+                // Show success message
+                const modal = bootstrap.Modal.getInstance(document.getElementById('refundRequestModal'));
+                modal.hide();
+
+                // Show success notification
+                const successHTML = `
+                    <div class="alert alert-success alert-dismissible fade show position-fixed" 
+                         style="top: 100px; right: 20px; z-index: 9999; min-width: 350px;" role="alert">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-check-circle me-3 fa-2x text-success"></i>
+                            <div>
+                                <h6 class="alert-heading mb-1">Refund Request Submitted!</h6>
+                                <p class="mb-0">We'll review your request and respond within 24 hours.</p>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `;
+
+                document.body.insertAdjacentHTML('beforeend', successHTML);
+
+                setTimeout(() => {
+                    const alert = document.querySelector('.alert-success');
+                    if (alert) alert.remove();
+                }, 5000);
+            } else {
+                form.classList.add('was-validated');
+            }
+        }
+
+        // Add refund request button to CTA section
+        function addRefundRequestButton() {
+            const ctaDiv = document.querySelector('.refund-cta div');
+            if (ctaDiv) {
+                const refundBtn = document.createElement('button');
+                refundBtn.className = 'btn-contact';
+                refundBtn.innerHTML = '<i class="fas fa-file-alt me-2"></i>Submit Refund Request';
+                refundBtn.setAttribute('data-bs-toggle', 'modal');
+                refundBtn.setAttribute('data-bs-target', '#refundRequestModal');
+                ctaDiv.appendChild(refundBtn);
+            }
+        }
+
+        // Initialize all functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            createRefundCalculator();
+            enhanceContactButtons();
+            enhanceFAQ();
+            createRefundRequestModal();
+            addRefundRequestButton();
+        });
+    </script>
+
+    <style>
+        /* Additional CSS for enhancements */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4) !important;
+        }
+
+        .refund-calculator {
+            border: 2px solid var(--primary-gold);
+            background: white !important;
+        }
+
+        .refund-calculator h5 {
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+        }
+
+        /* FAQ enhancement styles */
+        h4[style*="cursor: pointer"]:hover {
+            background: rgba(212, 165, 116, 0.2) !important;
+            transform: translateX(10px);
+        }
+
+        /* Enhanced mobile responsiveness */
+        @media (max-width: 576px) {
+            .summary-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+
+            .step-number {
+                width: 35px;
+                height: 35px;
+                font-size: 0.9rem;
+            }
+
+            .refund-calculator {
+                padding: 1.5rem !important;
+            }
+        }
+
+        /* High contrast mode */
+        @media (prefers-contrast: high) {
+
+            .policy-section,
+            .summary-card {
+                border: 2px solid var(--text-dark);
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</body>
+
+</html>

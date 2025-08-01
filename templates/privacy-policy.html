@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - STYLIC AI Fashion Photography</title>
+    <meta name="description" content="STYLIC's Privacy Policy - Learn how we protect your data and respect your privacy while providing AI fashion photography services.">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-gold: #AA9431;
+            --dark-navy: #152C52;
+            --light-gray: #f8f9fa;
+            --text-dark: #2c3e50;
+            --text-light: #6c757d;
+            --gradient-primary: linear-gradient(135deg, var(--primary-gold), #e6c799);
+            --gradient-dark: linear-gradient(135deg, var(--dark-navy), #2c3e50);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(212, 165, 116, 0.1);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background: var(--primary-gold);
+            border: none;
+            padding: 0.7rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            background: #c19660;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(212, 165, 116, 0.3);
+        }
+
+        .btn-outline-primary {
+            border: 2px solid var(--primary-gold);
+            color: var(--primary-gold);
+            padding: 0.7rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--primary-gold);
+            border-color: var(--primary-gold);
+            transform: translateY(-2px);
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 2rem;
+            color: var(--primary-gold) !important;
+            letter-spacing: -1px;
+        }
+
+        .navbar-nav .nav-link {
+            color: var(--text-dark) !important;
+            font-weight: 500;
+            margin: 0 1rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--primary-gold) !important;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: var(--primary-gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero-privacy {
+            background: var(--gradient-dark);
+            padding: 8rem 0 4rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-privacy::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="privacy-grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23D4A574" stroke-width="0.5" opacity="0.3"/></pattern></defs><rect width="100" height="100" fill="url(%23privacy-grid)"/></svg>');
+            opacity: 0.4;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-privacy h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff, var(--primary-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-privacy .lead {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .last-updated {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: inline-block;
+        }
+
+        /* Table of Contents */
+        .toc-section {
+            padding: 4rem 0;
+            background: var(--light-gray);
+        }
+
+        .toc-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 120px;
+        }
+
+        .toc-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--primary-gold);
+        }
+
+        .toc-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .toc-list li {
+            margin-bottom: 0.8rem;
+        }
+
+        .toc-list a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            display: block;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            padding-left: 1rem;
+        }
+
+        .toc-list a:hover,
+        .toc-list a.active {
+            color: var(--primary-gold);
+            background: rgba(212, 165, 116, 0.1);
+            padding-left: 1.5rem;
+        }
+
+        /* Policy Content */
+        .policy-content {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .policy-section {
+            margin-bottom: 4rem;
+            padding: 2rem 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .policy-section:last-child {
+            border-bottom: none;
+        }
+
+        .policy-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-left: 1rem;
+        }
+
+        .policy-section h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .policy-section h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 2rem 0 1rem;
+        }
+
+        .policy-section h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-gold);
+            margin: 1.5rem 0 0.8rem;
+        }
+
+        .policy-section p {
+            margin-bottom: 1.2rem;
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        .policy-section ul,
+        .policy-section ol {
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+        }
+
+        .policy-section li {
+            margin-bottom: 0.8rem;
+            color: var(--text-dark);
+        }
+
+        /* Highlight Boxes */
+        .info-box {
+            background: rgba(212, 165, 116, 0.1);
+            border-left: 4px solid var(--primary-gold);
+            padding: 1.5rem;
+            border-radius: 0 10px 10px 0;
+            margin: 2rem 0;
+        }
+
+        .info-box h5 {
+            color: var(--primary-gold);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .info-box p {
+            margin: 0;
+            color: var(--text-dark);
+        }
+
+        .warning-box {
+            background: rgba(255, 193, 7, 0.1);
+            border-left: 4px solid #ffc107;
+            padding: 1.5rem;
+            border-radius: 0 10px 10px 0;
+            margin: 2rem 0;
+        }
+
+        .warning-box h5 {
+            color: #ffc107;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact CTA */
+        .privacy-cta {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .privacy-cta h3 {
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .privacy-cta p {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn-privacy-contact {
+            background: white;
+            color: var(--primary-gold);
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-privacy-contact:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            color: var(--primary-gold);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-navy);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer h5 {
+            color: var(--primary-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: var(--primary-gold);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .toc-card {
+                position: static;
+                margin-bottom: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-privacy h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-privacy .lead {
+                font-size: 1rem;
+            }
+
+            .policy-section h2 {
+                font-size: 1.6rem;
+            }
+
+            .policy-section h3 {
+                font-size: 1.2rem;
+            }
+
+            .toc-card,
+            .privacy-cta {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-privacy {
+                padding: 6rem 0 3rem;
+            }
+
+            .hero-privacy h1 {
+                font-size: 2rem;
+            }
+
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+
+            .policy-content {
+                padding: 2rem 0;
+            }
+
+            .policy-section {
+                margin-bottom: 2rem;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .navbar,
+            .footer,
+            .privacy-cta {
+                display: none !important;
+            }
+            
+            .hero-privacy {
+                background: white !important;
+                color: black !important;
+                padding: 2rem 0 !important;
+            }
+            
+            .toc-card {
+                border: 1px solid #ddd !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/"><img src="/static/assets/logo.png" style="width: 140px;"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about-us">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/pricing">Pricing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/contact-us">Contact Us</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="https://app.stylic.ai/" class="btn btn-primary me-2">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-privacy">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Privacy Policy</h1>
+                <p class="lead">Your privacy matters to us. Learn how STYLIC collects, uses, and protects your personal information and creative assets.</p>
+                <div class="last-updated">
+                    <i class="fas fa-calendar-alt me-2"></i>
+                    Last Updated: Auguest 15, 2025
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Table of Contents & Policy Content -->
+    <section class="toc-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="toc-card">
+                        <h3 class="toc-title">Table of Contents</h3>
+                        <ul class="toc-list">
+                            <li><a href="#overview" class="toc-link">1. Overview</a></li>
+                            <li><a href="#information-we-collect" class="toc-link">2. Information We Collect</a></li>
+                            <li><a href="#how-we-use-information" class="toc-link">3. How We Use Information</a></li>
+                            <li><a href="#data-sharing" class="toc-link">4. Data Sharing</a></li>
+                            <li><a href="#data-security" class="toc-link">5. Data Security</a></li>
+                            <li><a href="#your-rights" class="toc-link">6. Your Rights</a></li>
+                            <li><a href="#cookies" class="toc-link">7. Cookies & Tracking</a></li>
+                            <li><a href="#international-transfers" class="toc-link">8. International Transfers</a></li>
+                            <li><a href="#children-privacy" class="toc-link">9. Children's Privacy</a></li>
+                            <li><a href="#changes" class="toc-link">10. Policy Changes</a></li>
+                            <li><a href="#contact" class="toc-link">11. Contact Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-8">
+                    <div class="policy-content">
+                        
+                        <!-- Section 1: Overview -->
+                        <div class="policy-section" id="overview">
+                            <h2>1. Overview</h2>
+                            <p>Welcome to STYLIC ("we," "our," or "us"). This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our AI-powered fashion photography platform and related services.</p>
+                            
+                            <p>By using STYLIC's services, you agree to the collection and use of information in accordance with this policy. If you do not agree with our policies and practices, please do not use our services.</p>
+                            
+                            <div class="info-box">
+                                <h5><i class="fas fa-shield-alt me-2"></i>Our Commitment</h5>
+                                <p>We are committed to protecting your privacy and maintaining the confidentiality of your personal information and creative assets. Your trust is paramount to our business.</p>
+                            </div>
+                        </div>
+
+                        <!-- Section 2: Information We Collect -->
+                        <div class="policy-section" id="information-we-collect">
+                            <h2>2. Information We Collect</h2>
+                            
+                            <h3>2.1 Personal Information</h3>
+                            <p>We collect personal information that you voluntarily provide when:</p>
+                            <ul>
+                                <li>Creating an account (name, email, password)</li>
+                                <li>Making purchases (billing information, payment details)</li>
+                                <li>Contacting customer support</li>
+                                <li>Subscribing to newsletters or marketing communications</li>
+                            </ul>
+                            
+                            <h3>2.2 Creative Assets and Content</h3>
+                            <p>When you use our AI services, we collect:</p>
+                            <ul>
+                                <li>Images you upload for processing</li>
+                                <li>Generated images and outputs</li>
+                                <li>Usage patterns and preferences</li>
+                                <li>Project and workspace data</li>
+                            </ul>
+                            
+                            <h3>2.3 Technical Information</h3>
+                            <p>We automatically collect certain technical information:</p>
+                            <ul>
+                                <li>IP address and location data</li>
+                                <li>Browser type and version</li>
+                                <li>Device information and operating system</li>
+                                <li>Usage analytics and performance metrics</li>
+                                <li>Cookies and similar tracking technologies</li>
+                            </ul>
+                            
+                            <div class="info-box">
+                                <h5><i class="fas fa-camera me-2"></i>Image Processing</h5>
+                                <p>Your uploaded images are processed securely using our AI models. We do not use your images to train our AI models without explicit consent, and all images are handled with strict confidentiality.</p>
+                            </div>
+                        </div>
+
+                        <!-- Section 3: How We Use Information -->
+                        <div class="policy-section" id="how-we-use-information">
+                            <h2>3. How We Use Your Information</h2>
+                            
+                            <h3>3.1 Service Provision</h3>
+                            <ul>
+                                <li>Process your AI image generation requests</li>
+                                <li>Manage your account and credits</li>
+                                <li>Provide customer support and technical assistance</li>
+                                <li>Process payments and billing</li>
+                            </ul>
+                            
+                            <h3>3.2 Service Improvement</h3>
+                            <ul>
+                                <li>Analyze usage patterns to improve our AI models</li>
+                                <li>Enhance user experience and platform performance</li>
+                                <li>Develop new features and services</li>
+                                <li>Conduct research and analytics</li>
+                            </ul>
+                            
+                            <h3>3.3 Communication</h3>
+                            <ul>
+                                <li>Send service-related notifications</li>
+                                <li>Provide marketing communications (with consent)</li>
+                                <li>Share product updates and new features</li>
+                                <li>Respond to inquiries and support requests</li>
+                            </ul>
+                            
+                            <h3>3.4 Legal and Security</h3>
+                            <ul>
+                                <li>Comply with legal obligations</li>
+                                <li>Protect against fraud and security threats</li>
+                                <li>Enforce our terms of service</li>
+                                <li>Resolve disputes and investigate violations</li>
+                            </ul>
+                        </div>
+
+                        <!-- Section 4: Data Sharing -->
+                        <div class="policy-section" id="data-sharing">
+                            <h2>4. Data Sharing and Disclosure</h2>
+                            
+                            <h3>4.1 We Do Not Sell Your Data</h3>
+                            <p>STYLIC does not sell, rent, or trade your personal information or creative assets to third parties for their commercial purposes.</p>
+                            
+                            <h3>4.2 Service Providers</h3>
+                            <p>We may share information with trusted third-party service providers who assist us in:</p>
+                            <ul>
+                                <li>Payment processing (Stripe, PayPal)</li>
+                                <li>Cloud storage and computing (AWS, Google Cloud)</li>
+                                <li>Analytics and performance monitoring</li>
+                                <li>Customer support and communication tools</li>
+                            </ul>
+                            
+                            <h3>4.3 Legal Requirements</h3>
+                            <p>We may disclose information when required by law or to:</p>
+                            <ul>
+                                <li>Comply with legal processes or government requests</li>
+                                <li>Protect our rights, property, or safety</li>
+                                <li>Protect users' rights, property, or safety</li>
+                                <li>Investigate fraud or security issues</li>
+                            </ul>
+                            
+                            <div class="warning-box">
+                                <h5><i class="fas fa-exclamation-triangle me-2"></i>Important Notice</h5>
+                                <p>Your uploaded images and generated content remain your intellectual property. We do not claim ownership of your creative assets.</p>
+                            </div>
+                        </div>
+
+                        <!-- Section 5: Data Security -->
+                        <div class="policy-section" id="data-security">
+                            <h2>5. Data Security</h2>
+                            
+                            <h3>5.1 Security Measures</h3>
+                            <p>We implement industry-standard security measures to protect your information:</p>
+                            <ul>
+                                <li>End-to-end encryption for data transmission</li>
+                                <li>Secure cloud storage with access controls</li>
+                                <li>Regular security audits and vulnerability assessments</li>
+                                <li>Employee access controls and training</li>
+                                <li>Two-factor authentication options</li>
+                            </ul>
+                            
+                            <h3>5.2 Data Retention</h3>
+                            <p>We retain your information for as long as necessary to:</p>
+                            <ul>
+                                <li>Provide our services to you</li>
+                                <li>Comply with legal obligations</li>
+                                <li>Resolve disputes and enforce agreements</li>
+                                <li>Improve our services (anonymized data only)</li>
+                            </ul>
+                            
+                            <h3>5.3 Data Deletion</h3>
+                            <p>You can request deletion of your account and associated data at any time. Upon request, we will:</p>
+                            <ul>
+                                <li>Delete your personal information within 30 days</li>
+                                <li>Remove your uploaded images from our servers</li>
+                                <li>Anonymize any usage data used for analytics</li>
+                                <li>Retain only what's legally required</li>
+                            </ul>
+                        </div>
+
+                        <!-- Section 6: Your Rights -->
+                        <div class="policy-section" id="your-rights">
+                            <h2>6. Your Rights and Choices</h2>
+                            
+                            <h3>6.1 Access and Control</h3>
+                            <p>You have the right to:</p>
+                            <ul>
+                                <li><strong>Access:</strong> Request a copy of your personal data</li>
+                                <li><strong>Correct:</strong> Update or correct inaccurate information</li>
+                                <li><strong>Delete:</strong> Request deletion of your personal data</li>
+                                <li><strong>Export:</strong> Download your data in a portable format</li>
+                                <li><strong>Restrict:</strong> Limit how we process your information</li>
+                            </ul>
+                            
+                            <h3>6.2 Marketing Communications</h3>
+                            <p>You can opt out of marketing communications by:</p>
+                            <ul>
+                                <li>Clicking "unsubscribe" in any marketing email</li>
+                                <li>Updating your account preferences</li>
+                                <li>Contacting our support team</li>
+                            </ul>
+                            
+                            <h3>6.3 Account Settings</h3>
+                            <p>Through your account dashboard, you can:</p>
+                            <ul>
+                                <li>Manage your privacy preferences</li>
+                                <li>Control data sharing settings</li>
+                                <li>View your data usage and history</li>
+                                <li>Export your generated content</li>
+                            </ul>
+                        </div>
+
+                        <!-- Section 7: Cookies -->
+                        <div class="policy-section" id="cookies">
+                            <h2>7. Cookies and Tracking Technologies</h2>
+                            
+                            <h3>7.1 Types of Cookies</h3>
+                            <p>We use different types of cookies:</p>
+                            <ul>
+                                <li><strong>Essential Cookies:</strong> Required for basic website functionality</li>
+                                <li><strong>Performance Cookies:</strong> Help us analyze website usage</li>
+                                <li><strong>Functional Cookies:</strong> Remember your preferences</li>
+                                <li><strong>Marketing Cookies:</strong> Deliver relevant advertisements</li>
+                            </ul>
+                            
+                            <h3>7.2 Cookie Management</h3>
+                            <p>You can control cookies through:</p>
+                            <ul>
+                                <li>Browser settings and preferences</li>
+                                <li>Our cookie consent banner</li>
+                                <li>Third-party opt-out tools</li>
+                                <li>Account privacy settings</li>
+                            </ul>
+                        </div>
+
+                        <!-- Section 8: International Transfers -->
+                        <div class="policy-section" id="international-transfers">
+                            <h2>8. International Data Transfers</h2>
+                            
+                            <p>STYLIC operates globally and may transfer your information to countries outside your residence. We ensure adequate protection through:</p>
+                            <ul>
+                                <li>Standard contractual clauses approved by regulatory authorities</li>
+                                <li>Adequacy decisions for countries with strong privacy laws</li>
+                                <li>Certification programs and binding corporate rules</li>
+                                <li>Other lawful transfer mechanisms as available</li>
+                            </ul>
+                            
+                            <div class="info-box">
+                                <h5><i class="fas fa-globe me-2"></i>Global Protection</h5>
+                                <p>Regardless of where your data is processed, we maintain the same high standards of protection and comply with applicable privacy laws.</p>
+                            </div>
+                        </div>
+
+                        <!-- Section 9: Children's Privacy -->
+                        <div class="policy-section" id="children-privacy">
+                            <h2>9. Children's Privacy</h2>
+                            
+                            <p>STYLIC's services are not intended for children under 13 years of age. We do not knowingly collect personal information from children under 13.</p>
+                            
+                            <p>If you are a parent or guardian and believe your child has provided us with personal information, please contact us immediately. We will take steps to remove such information from our systems.</p>
+                            
+                            <p>For users between 13-18 years old, we recommend parental guidance and consent before using our services.</p>
+                        </div>
+
+                        <!-- Section 10: Policy Changes -->
+                        <div class="policy-section" id="changes">
+                            <h2>10. Changes to This Privacy Policy</h2>
+                            
+                            <p>We may update this Privacy Policy from time to time to reflect:</p>
+                            <ul>
+                                <li>Changes in our practices</li>
+                                <li>New features or services</li>
+                                <li>Legal or regulatory requirements</li>
+                                <li>Industry best practices</li>
+                            </ul>
+                            
+                            <p>When we make material changes, we will:</p>
+                            <ul>
+                                <li>Update the "Last Updated" date</li>
+                                <li>Notify you via email (for significant changes)</li>
+                                <li>Display a prominent notice on our website</li>
+                                <li>Provide a summary of key changes</li>
+                            </ul>
+                            
+                            <p>Your continued use of our services after any changes constitutes acceptance of the updated policy.</p>
+                        </div>
+
+                        <!-- Section 11: Contact -->
+                        <div class="policy-section" id="contact">
+                            <h2>11. Contact Us</h2>
+                            
+                            <p>If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:</p>
+                            
+                            <h3>11.1 Privacy Officer</h3>
+                            <ul>
+                                <li><strong>Email:</strong> privacy@stylic.ai</li>
+                                <li><strong>Phone:</strong> +91 95106 74528</li>
+                                <li><strong>Response Time:</strong> Within 72 hours</li>
+                            </ul>
+                            
+                            <div class="privacy-cta">
+                                <h3>Questions About Your Privacy?</h3>
+                                <p>Our privacy team is here to help. Contact us for any questions about how we handle your data.</p>
+                                <a href="/contact-us" class="btn-privacy-contact">
+                                    <i class="fas fa-envelope me-2"></i>
+                                    Contact Privacy Team
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <img src="/static/assets/footer_logo.png" style="height: 40px; margin-bottom: 30px;">
+                    <p class="mb-4" style="margin-bottom: 50px;">STYLIC Design Innovation to fashion photography world with a technology that
+                        delivers professional results for boutiques and fashion enterprises. AI-driven photography
+                        solutions that enhance your marketing campaigns.</p>
+                    <div class="d-flex gap-3">
+                        <a href="https://www.facebook.com/stylicai" class="text-decoration-none">
+                            <i class="fab fa-facebook fa-lg" style="color: var(--primary-gold);"></i>
+                        </a>
+                        <!-- <a href="#" class="text-decoration-none">
+                            <i class="fab fa-twitter fa-lg" style="color: var(--primary-gold);"></i>
+                        </a> -->
+                        <a href="https://www.instagram.com/stylicai/" class="text-decoration-none">
+                            <i class="fab fa-instagram fa-lg" style="color: var(--primary-gold);"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/company/stylicai/" class="text-decoration-none">
+                            <i class="fab fa-linkedin fa-lg" style="color: var(--primary-gold);"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4" style="padding-left: 50px;">
+                    <h2 style="margin-bottom: 30px;">Contact Us</h2>
+                    <div class="d-flex align-items-center mb-2 ">
+                        <i class="fas fa-phone me-3" style="color: var(--primary-gold);"></i>
+                        <span>+91 95106 74528</span>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-envelope me-3" style="color: var(--primary-gold);"></i>
+                        <span>info@stylic.ai</span>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12 mb-4">
+                    <h2 style="margin-bottom: 30px;">Newsletter</h2>
+                    <p>Subscribe to receive updates on the<br> latest news!</p>
+                    <form method="post" enctype="multipart/form-data" action="/news-letter">
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Enter your email">
+                            <button class="btn btn-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+
+            <hr class="my-4" style="border-color: rgba(255, 255, 255, 0.1);">
+
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0 small">&copy; 2024 <a href="/" style="color: var(--primary-gold); font-weight: bold;">STYLIC.</a> All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="d-flex justify-content-md-end gap-4">
+                        <a href="/terms-and-condition" class="small"
+                            style="color: var(--primary-gold); font-weight: bold;">Terms of Service</a>
+                        <a href="/privacy-policy" class="small"
+                            style="color: var(--primary-gold); font-weight: bold;">Privacy Policy</a>
+                        <a href="/cancellation-refund-policy" class="small"
+                            style="color: var(--primary-gold); font-weight: bold;">Cancellation & Refund</a>
+                        <a href="/contact-us" class="small"
+                            style="color: var(--primary-gold); font-weight: bold;">Product Support</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animation elements
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.fade-in');
+            animatedElements.forEach(el => observer.observe(el));
+        });
+
+        // Table of Contents functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const tocLinks = document.querySelectorAll('.toc-link');
+            const sections = document.querySelectorAll('.policy-section');
+            
+            // Smooth scrolling for TOC links
+            tocLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    
+                    if (targetSection) {
+                        const offsetTop = targetSection.offsetTop - 120;
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Active section highlighting
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Remove active class from all links
+                        tocLinks.forEach(link => link.classList.remove('active'));
+                        
+                        // Add active class to current section link
+                        const activeLink = document.querySelector(`a[href="#${entry.target.id}"]`);
+                        if (activeLink) {
+                            activeLink.classList.add('active');
+                        }
+                    }
+                });
+            }, {
+                threshold: 0.3,
+                rootMargin: '-120px 0px -50% 0px'
+            });
+            
+            sections.forEach(section => {
+                if (section.id) {
+                    sectionObserver.observe(section);
+                }
+            });
+        });
+
+        // Reading progress indicator
+        function addReadingProgress() {
+            const progressBar = document.createElement('div');
+            progressBar.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 0%;
+                height: 3px;
+                background: var(--primary-gold);
+                z-index: 1001;
+                transition: width 0.3s ease;
+            `;
+            document.body.appendChild(progressBar);
+            
+            window.addEventListener('scroll', function() {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                progressBar.style.width = scrolled + '%';
+            });
+        }
+
+        // Print functionality
+        function addPrintButton() {
+            const printBtn = document.createElement('button');
+            printBtn.innerHTML = '<i class="fas fa-print me-2"></i>Print Policy';
+            printBtn.className = 'btn btn-outline-primary btn-sm position-fixed';
+            printBtn.style.cssText = `
+                top: 120px;
+                right: 30px;
+                z-index: 999;
+                display: none;
+            `;
+            
+            document.body.appendChild(printBtn);
+            
+            // Show on desktop only
+            if (window.innerWidth > 992) {
+                printBtn.style.display = 'block';
+            }
+            
+            printBtn.addEventListener('click', function() {
+                window.print();
+            });
+        }
+
+        // Initialize all enhancements
+        document.addEventListener('DOMContentLoaded', function() {
+            addReadingProgress();
+            addPrintButton();
+        });
+
+        // Copy section link functionality
+        document.querySelectorAll('.policy-section h2').forEach(heading => {
+            heading.style.cursor = 'pointer';
+            heading.title = 'Click to copy link to this section';
+            
+            heading.addEventListener('click', function() {
+                const sectionId = this.parentElement.id;
+                if (sectionId) {
+                    const url = window.location.origin + window.location.pathname + '#' + sectionId;
+                    navigator.clipboard.writeText(url).then(() => {
+                        // Show copied feedback
+                        const originalText = this.textContent;
+                        this.innerHTML = originalText + ' <i class="fas fa-check text-success ms-2"></i>';
+                        
+                        setTimeout(() => {
+                            this.textContent = originalText;
+                        }, 2000);
+                    });
+                }
+            });
+        });
+
+        function highlightSearchResults(container, searchTerm) {
+            clearHighlights(container);
+            
+            const walker = document.createTreeWalker(
+                container,
+                NodeFilter.SHOW_TEXT,
+                null,
+                false
+            );
+            
+            const textNodes = [];
+            let node;
+            
+            while (node = walker.nextNode()) {
+                textNodes.push(node);
+            }
+            
+            textNodes.forEach(textNode => {
+                const parent = textNode.parentNode;
+                if (parent.tagName !== 'SCRIPT' && parent.tagName !== 'STYLE') {
+                    const text = textNode.textContent;
+                    const regex = new RegExp(`(${searchTerm})`, 'gi');
+                    
+                    if (regex.test(text)) {
+                        const highlightedText = text.replace(regex, '<mark class="search-highlight">$1</mark>');
+                        const wrapper = document.createElement('span');
+                        wrapper.innerHTML = highlightedText;
+                        parent.replaceChild(wrapper, textNode);
+                    }
+                }
+            });
+        }
+
+        function clearHighlights(container) {
+            const highlights = container.querySelectorAll('.search-highlight');
+            highlights.forEach(highlight => {
+                const parent = highlight.parentNode;
+                parent.replaceChild(document.createTextNode(highlight.textContent), highlight);
+                parent.normalize();
+            });
+        }
+
+        // Initialize search after DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            addSearchFunction();
+        });
+    </script>
+
+    <style>
+        /* Additional CSS for enhancements */
+        .search-highlight {
+            background: yellow;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        .policy-search {
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4) !important;
+        }
+
+        /* Enhanced responsive design */
+        @media (max-width: 992px) {
+            .policy-search {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-privacy {
+                padding: 6rem 0 3rem;
+            }
+            
+            .toc-section,
+            .policy-content {
+                padding: 2rem 0;
+            }
+            
+            .policy-section {
+                margin-bottom: 2rem;
+                padding: 1rem 0;
+            }
+            
+            .policy-section h2 {
+                font-size: 1.5rem;
+            }
+            
+            .info-box,
+            .warning-box,
+            .privacy-cta {
+                padding: 1.5rem;
+                margin: 1.5rem 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-privacy h1 {
+                font-size: 2rem;
+            }
+            
+            .policy-section h2 {
+                font-size: 1.3rem;
+            }
+            
+            .policy-section h3 {
+                font-size: 1.1rem;
+            }
+            
+            .toc-card {
+                padding: 1.5rem;
+            }
+            
+            .last-updated {
+                padding: 0.8rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Print-specific styles */
+        @media print {
+            .scroll-to-top,
+            .policy-search,
+            .btn-privacy-contact {
+                display: none !important;
+            }
+            
+            .policy-section {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            
+            .info-box,
+            .warning-box {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Accessibility improvements */
+        .policy-section h2:focus,
+        .toc-list a:focus {
+            outline: 2px solid var(--primary-gold);
+            outline-offset: 2px;
+        }
+
+        /* High contrast mode */
+        @media (prefers-contrast: high) {
+            .info-box,
+            .warning-box {
+                border-width: 3px;
+            }
+            
+            .toc-card {
+                border: 2px solid var(--text-dark);
+            }
+        }
+    </style>
+</body>
+</html>
